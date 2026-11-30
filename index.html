@@ -53,9 +53,9 @@
     <p class="pg-sub">今晚的節目　滑過去看看，點了看細節</p>
     <ol class="pg-list">
       <li><button type="button" class="pg-item" data-img="img/mars-rover.jpg" data-target="#x-mars" data-page="projects/mars.html"><img class="pg-thumb" src="img/mars-rover.jpg" alt="" loading="lazy"><i>01</i><span class="pg-t">火星車降落機<small>ESP32 自寫飛控＋相機找降落點</small></span><em>硬體</em></button></li>
-      <li><button type="button" class="pg-item" data-img="img/wordmemo-dark.jpg?v=3" data-target="#x-wordmemo" data-page="projects/wordmemo.html"><img class="pg-thumb" src="img/wordmemo-dark.jpg?v=3" alt="" loading="lazy"><i>02</i><span class="pg-t">WordMemo 單字記憶<small>製作中，之後給家教學生用</small></span><em>軟體</em></button></li>
+      <li><button type="button" class="pg-item" data-img="img/wordmemo-dark.jpg?v=3" data-target="#x-wordmemo" data-page="projects/wordmemo.html"><img class="pg-thumb" src="img/wordmemo-dark.jpg?v=3" alt="" loading="lazy"><i>02</i><span class="pg-t">WordMemo 單字記憶<small>已上線，精修中</small></span><em>軟體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/radar-dark.jpg?v=3" data-target="#x-radar" data-page="projects/radar.html"><img class="pg-thumb" src="img/radar-dark.jpg?v=3" alt="" loading="lazy"><i>03</i><span class="pg-t">中原機會雷達<small>每天整理 16 個公告來源</small></span><em>軟體</em></button></li>
-      <li><button type="button" class="pg-item" data-img="img/reel-ratchet.jpg" data-target="#x-winch" data-page="projects/winch.html"><img class="pg-thumb" src="img/reel-ratchet.jpg" alt="" loading="lazy"><i>04</i><span class="pg-t">捲線器<small>自己設計棘輪和齒輪</small></span><em>硬體</em></button></li>
+      <li><button type="button" class="pg-item" data-img="img/trc-xy.jpg" data-target="#x-trc" data-page="projects/trc.html"><img class="pg-thumb" src="img/trc-xy.jpg" alt="" loading="lazy"><i>04</i><span class="pg-t">TRC XY 平衡模塊<small>已入圍，物流車的配重平衡</small></span><em>硬體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/esp32-car.jpg" data-target="#x-esp32"><img class="pg-thumb" src="img/esp32-car.jpg" alt="" loading="lazy"><i>05</i><span class="pg-t">ESP32 避障小車<small>無線遙控、超音波避障</small></span><em>硬體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/dance-group.jpg" data-target="#x-dance"><img class="pg-thumb" src="img/dance-group.jpg" alt="" loading="lazy"><i>06</i><span class="pg-t">熱舞社成果發表會<small>場地跳票後另找場地辦完</small></span><em>舞台</em></button></li>
     </ol>
@@ -182,7 +182,7 @@
     <li id="x-wordmemo" data-shape="book" data-short="WordMemo" data-c="build"><details><summary>
       <div class="meta"><time>2026.11</time><span class="st st-now">製作中</span></div>
       <img class="thumb" src="img/wordmemo.jpg?v=3" data-dark="img/wordmemo-dark.jpg?v=3" alt="" loading="lazy">
-      <div><h3>WordMemo 單字記憶</h3><p>高中那版單字網站整個重寫，加了程度測驗和老師端。還在製作中，做好之後要給我的家教學生用。</p></div></summary>
+      <div><h3>WordMemo 單字記憶</h3><p>高中那版單字網站整個重寫，加了程度測驗和老師端。已經上線，還在精修、還沒推廣，之後要給我的家教學生用。</p></div></summary>
       <div class="more">
         <p class="work-links"><a class="deep-link" href="projects/wordmemo.html">深入介紹 →</a></p>
         <p>單字庫是大考中心高中 6000 字。學生端能學習、複習、拼字、AI 造句和作文批改；老師端可以開班、出題、看結果。不登入也能先試。</p>
@@ -194,7 +194,7 @@
     <li id="x-radar" data-shape="radar" data-short="機會雷達" data-c="build"><details><summary>
       <div class="meta"><time>2026.10</time><span class="st st-now">進行中</span></div>
       <img class="thumb" src="img/radar.jpg?v=3" data-dark="img/radar-dark.jpg?v=3" alt="" loading="lazy">
-      <div><h3>中原機會雷達</h3><p>每天自動抓學校 16 個公開來源的公告，整理成可以搜尋的網站。還在製作中，還沒開始推廣。</p></div></summary>
+      <div><h3>中原機會雷達</h3><p>每天自動抓學校 16 個公開來源的公告，整理成可以搜尋的網站。已經上線，還在精修、還沒推廣。</p></div></summary>
       <div class="more">
         <p class="work-links"><a class="deep-link" href="projects/radar.html">深入介紹 →</a></p>
         <p>競賽、實習、獎學金、出國、講座都收。有截止時間表、收藏和重要提醒，也能跟 AI 說自己的興趣，讓它從公告裡挑。</p>
@@ -229,16 +229,9 @@
 
     <li id="x-winch" data-shape="gear" data-short="捲線器" data-c="build"><details><summary>
       <div class="meta"><time>2026.10</time><span class="st st-now">進行中</span></div>
-      <img class="thumb" src="img/reel-mk4.jpg" alt="" loading="lazy">
-      <div><h3>捲線器</h3><p>我負責機構，用 Fusion 360 改了好幾版，最後自己設計棘輪和齒輪。已經印出來，只剩最後的接線。</p></div></summary>
+      <div><h3>捲線器（企業合作專案）</h3><p>和公司合作的研發專案，我負責機構設計。</p></div></summary>
       <div class="more">
-        <p class="work-links"><a class="deep-link" href="projects/winch.html">深入介紹 →</a></p>
-        <p>每一版都換過配置和零件尺寸，也用 ESP32-C3 做了手機控制。買來的絞盤不會自己停，我就自己設計棘輪和齒輪換掉它：捲筒旁邊加一片棘輪，設計成棘爪卡住就能停在定點。零件已經印出來，只剩最後的接線。</p>
-        <div class="more-photos">
-          <img src="img/reel-mk4.jpg" alt="捲線器 Mk4 整體機構" loading="lazy">
-          <img src="img/reel-ratchet.jpg" alt="自己設計的棘輪和捲筒" loading="lazy">
-          <img src="img/reel-drum-mk4.jpg" alt="捲筒和出線的位置" loading="lazy">
-        </div>
+        <p>依保密協議，設計細節、圖面和測試內容不公開。</p>
       </div>
     </details></li>
 
@@ -391,7 +384,7 @@
         <h3>WordMemo 單字記憶</h3>
         <p><b>為什麼：</b>我自己背單字一直忘。</p>
         <p><b>做了什麼：</b>先用 3 分鐘程度測驗找起點。每個字配字根、諧音或聯想故事，答錯的字很快會再出現，答對的隔久一點。造句和作文丟給 AI 改。老師可以開班出題，看學生練到哪。</p>
-        <p><b>現在：</b>還在製作中，之後會給我的家教學生用。網站已經可以先試。</p>
+        <p><b>現在：</b>已經上線，還在精修、還沒推廣，之後會給我的家教學生用。</p>
         <p class="work-links"><a class="deep-link" href="projects/wordmemo.html">深入介紹 →</a><a href="https://wordmemo.johnny970120.workers.dev/about" target="_blank" rel="noopener">看介紹 ↗</a><a href="https://wordmemo.johnny970120.workers.dev" target="_blank" rel="noopener">直接試用 ↗</a></p>
       </div>
     </article>
@@ -401,8 +394,18 @@
         <h3>中原機會雷達</h3>
         <p><b>為什麼：</b>競賽、實習、獎學金的公告分散在學校十幾個網站。</p>
         <p><b>做了什麼：</b>每天自動抓這些公開來源，整理成能搜尋的列表和截止時間表，可以收藏。跟 AI 講自己的興趣和經驗，它會從公告裡挑適合的推薦。架在 Cloudflare。</p>
-        <p><b>現在：</b>還在製作中，還沒開始推廣。網站已經可以打開看。</p>
+        <p><b>現在：</b>已經上線，還在精修、還沒推廣。</p>
         <p class="work-links"><a class="deep-link" href="projects/radar.html">深入介紹 →</a><a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener">打開網站 ↗</a></p>
+      </div>
+    </article>
+    <article class="work">
+      <a href="projects/mars.html"><img src="img/mars-rover.jpg" alt="火星車降落機" loading="lazy"></a>
+      <div>
+        <h3>火星車降落機</h3>
+        <p><b>為什麼：</b>參加 2026 火星任務火星車降落競賽，要讓機體從空中自己找到地上的標記降落。</p>
+        <p><b>做了什麼：</b>用 ESP32 自己寫四軸飛控，再加一顆相機看地上的 AprilTag 找降落點。飛控、相機和機構都是我設計的，同學負責做降落傘。</p>
+        <p><b>現在：</b>比賽完賽。</p>
+        <p class="work-links"><a class="deep-link" href="projects/mars.html">深入介紹 →</a></p>
       </div>
     </article>
     <article class="work">

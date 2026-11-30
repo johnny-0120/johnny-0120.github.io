@@ -12,7 +12,7 @@ PROJECTS = [
     'slug': 'wordmemo', 'title': 'WordMemo 單字記憶', 'kind': '軟體',
     'lede': '給高中生的英文單字網站。先測程度，再用記憶法和間隔複習把字背起來，造句和作文交給 AI 改，老師可以開班出題。',
     'cover': 'img/wordmemo.jpg?v=3', 'cover_dark': 'img/wordmemo-dark.jpg?v=3',
-    'meta': [('時間', '2026.03 第一版　2026.11 重寫中'), ('狀態', '製作中，做好之後給我的家教學生用'), ('角色', '獨立開發（AI 輔助）'), ('技術', 'Cloudflare Workers、D1、OpenRouter、Google 登入、PWA'), ('費用', '全部用免費方案')],
+    'meta': [('時間', '2026.03 第一版　2026.11 重寫上線'), ('狀態', '已上線，精修中，之後給我的家教學生用'), ('角色', '獨立開發（AI 輔助）'), ('技術', 'Cloudflare Workers、D1、OpenRouter、Google 登入、PWA'), ('費用', '全部用免費方案')],
     'links': [('看介紹 ↗', 'https://wordmemo.johnny970120.workers.dev/about'), ('直接試用 ↗', 'https://wordmemo.johnny970120.workers.dev')],
     'sections': [
       ('為什麼做', ['我自己準備英文時，背過的單字很快就忘。市面上的 App 大多只是把中文意思背起來，所以我想做一個真的記得住的工具。']),
@@ -36,7 +36,7 @@ PROJECTS = [
     'slug': 'radar', 'title': '中原機會雷達', 'kind': '軟體',
     'lede': '每天自動整理中原大學十幾個公開來源的競賽、實習、獎學金、出國和講座公告，做成能搜尋、看截止日、請 AI 推薦的網站。',
     'cover': 'img/radar.jpg?v=3', 'cover_dark': 'img/radar-dark.jpg?v=3',
-    'meta': [('時間', '2026.10 起'), ('狀態', '製作中，還沒開始推廣'), ('角色', '發想、開發、維運（AI 輔助）'), ('技術', 'TypeScript、React、Cloudflare Workers／D1／Vectorize、Google 登入、PWA 推播'), ('資料量', '10 月底搬家時一起搬了 5,228 筆公告')],
+    'meta': [('時間', '2026.10 起'), ('狀態', '已上線，精修中，還沒開始推廣'), ('角色', '發想、開發、維運（AI 輔助）'), ('技術', 'TypeScript、React、Cloudflare Workers／D1／Vectorize、Google 登入、PWA 推播'), ('資料量', '10 月底搬家時一起搬了 5,228 筆公告')],
     'links': [('打開網站 ↗', 'https://cycu-radar-app.johnny970120.workers.dev'), ('專案介紹 ↗', 'https://github.com/johnny-0120/johnny-0120/blob/main/projects/cycu-opportunity-radar/README.md')],
     'sections': [
       ('為什麼做', ['學校的競賽、實習、獎學金公告分散在十幾個網站，常常是看到的時候已經截止了。']),
@@ -74,22 +74,6 @@ PROJECTS = [
       ]),
     ],
     'photos': [('img/mars-rover.jpg', '完成的機體'), ('img/mars-field.jpg', '比賽場地上的機體'), ('img/mars-build.jpg', '組裝'), ('img/mars-day.jpg', '比賽當天在場邊調整'), ('img/cert-mars.jpg', '參賽證明')],
-  },
-  {
-    'slug': 'winch', 'title': '捲線器', 'kind': '硬體',
-    'lede': '可以自動把物體放到指定高度的捲線器。我負責機構，用 Fusion 360 改了好幾版，最後自己設計棘輪和齒輪，取代買來停不住的絞盤。',
-    'cover': 'img/reel-mk4.jpg',
-    'meta': [('時間', '2026.10 – 2026.11'), ('角色', '機構設計（Fusion 360）'), ('控制', 'ESP32-C3、相機看 AprilTag 標籤定位'), ('狀態', '零件已印出，只剩最後的接線')],
-    'links': [],
-    'sections': [
-      ('目標', ['相機看著吊掛物上的 AprilTag 標籤，算出現在的高度，ESP32-C3 透過 Wi-Fi 控制馬達收放線，把物體放到指定位置；也可以用手機手動操作。']),
-      ('我做了什麼', [
-        '負責整個機構設計，用 Fusion 360 從第一版一路改到 Mk4，每一版都調整配置、零件尺寸和走線。',
-        '買來的絞盤捲到定點停不下來，沒辦法用。我自己設計了一組棘輪和齒輪：捲筒旁邊加一片棘輪，設計成棘爪卡住就能停在定點。',
-      ]),
-      ('團隊的控制程式', ['控制程式用 S 曲線規劃速度、PID 追位置，快到目標時提前減速，到位後單向鎖住，不會來回晃。']),
-    ],
-    'photos': [('img/reel-mk4.jpg', 'Mk4 整體機構'), ('img/reel-ratchet.jpg', '自己設計的棘輪和捲筒'), ('img/reel-drum-mk4.jpg', '捲筒和出線位置')],
   },
   {
     'slug': 'trc', 'title': 'TRC XY 平衡模塊', 'kind': '硬體',

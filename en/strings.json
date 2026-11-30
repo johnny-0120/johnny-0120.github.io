@@ -392,5 +392,19 @@
 "高中那版單字網站整個重寫，加了程度測驗和老師端。還在製作中，做好之後要給我的家教學生用。": "A full rewrite of my high school vocabulary site, adding a placement test and a teacher side. Still in progress — it's for my tutoring students.",
 "每一版都換過配置和零件尺寸，也用 ESP32-C3 做了手機控制。買來的絞盤不會自己停，我就自己設計棘輪和齒輪換掉它：捲筒旁邊加一片棘輪，設計成棘爪卡住就能停在定點。零件已經印出來，只剩最後的接線。": "Every version changed the layout and part sizes, and an ESP32-C3 adds phone control. The store-bought winch wouldn't stop by itself, so I designed a ratchet and gears to replace it: a ratchet wheel beside the drum and a pawl that locks it in place. The parts are printed; only the final wiring is left.",
 "我負責機構，用 Fusion 360 改了好幾版，最後自己設計棘輪和齒輪。已經印出來，只剩最後的接線。": "I led the mechanism, iterating in Fusion 360 and finally designing my own ratchet and gears. It's printed; only the final wiring is left.",
-"零件已印出，只剩最後的接線": "Parts printed, final wiring left"
+"零件已印出，只剩最後的接線": "Parts printed, final wiring left",
+"依保密協議，設計細節、圖面和測試內容不公開。": "Design details, drawings and test results are covered by an NDA and aren't shown here.",
+"參加 2026 火星任務火星車降落競賽，要讓機體從空中自己找到地上的標記降落。": "For the Mission Mars 2026 Rover Landing Competition: the craft had to find a marker on the ground from the air and land on it by itself.",
+"和公司合作的研發專案，我負責機構設計。": "An R&D project with a company. I handle the mechanical design.",
+"已上線，精修中": "Live, being refined",
+"已上線，精修中，之後給我的家教學生用": "Live and being refined; for my tutoring students",
+"已上線，精修中，還沒開始推廣": "Live and being refined; not promoted yet",
+"已入圍，物流車的配重平衡": "Finalist: counterweight balancing for warehouse robots",
+"已經上線，還在精修、還沒推廣。": "Live, still being refined and not promoted yet.",
+"已經上線，還在精修、還沒推廣，之後會給我的家教學生用。": "Live, still being refined and not promoted yet. It's for my tutoring students.",
+"捲線器（企業合作專案）": "Cable winch (industry project)",
+"每天自動抓學校 16 個公開來源的公告，整理成可以搜尋的網站。已經上線，還在精修、還沒推廣。": "Collects notices from 16 public school sources every day into a searchable site. Live, still being refined and not promoted yet.",
+"比賽完賽。": "Finished the competition.",
+"用 ESP32 自己寫四軸飛控，再加一顆相機看地上的 AprilTag 找降落點。飛控、相機和機構都是我設計的，同學負責做降落傘。": "Our own quadcopter flight controller on an ESP32, plus a camera that reads an AprilTag on the ground to find the landing spot. I designed the flight controller, the camera system and the mechanism; a classmate made the parachute.",
+"高中那版單字網站整個重寫，加了程度測驗和老師端。已經上線，還在精修、還沒推廣，之後要給我的家教學生用。": "A full rewrite of my high school vocabulary site, adding a placement test and a teacher side. Live, still being refined and not promoted yet — it's for my tutoring students."
 }
