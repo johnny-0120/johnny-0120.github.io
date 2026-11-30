@@ -419,5 +419,8 @@
 "第一天晚上用的學校電腦被 BitLocker 鎖住，隔天借筆電花一到兩個小時把程式推回來，救回一部分。之後關鍵零件我都會多備一份，程式做完一段就備份。": "After day one, the school laptop I was using got locked by BitLocker. The next day I spent one to two hours on a borrowed laptop rebuilding the code and recovered part of it. Now I keep a spare of every key part and back up code after every step.",
 "入圍決賽，12 月 4 日在中原大學比賽。比較量子演算法 RQAOA 和傳統方法，研究公開在 GitHub。": "Finalist — the final is on December 4 at CYCU. Compared the quantum algorithm RQAOA with classical methods; the research is public on GitHub.",
 "決賽是海報展示加 5 分鐘評審問答，海報已經做好了。": "The final is a poster session with a 5-minute judges' Q&A. The poster is done.",
-"量子健檢門診決賽海報": "Quantum Fit Check Clinic final poster"
+"量子健檢門診決賽海報": "Quantum Fit Check Clinic final poster",
+"噴漆換色上，RQAOA 比專用的傳統方法 RSG 少換色 11–14%；但換成同樣 CPU 時間的禁忌搜尋，40 個案例裡 RQAOA 一次都沒贏。輸的原因我也整理成失敗分析。": "On paint-shop scheduling, RQAOA needed 11–14% fewer color changes than the dedicated RSG heuristic — but against tabu search given the same CPU time, it did not win a single one of 40 cases. I wrote up why it lost.",
+"決賽作品是「量子健檢門診」：同一份資料讓量子方法和調好參數的古典方法正面比較，再用統計檢定亮紅、黃、綠燈，告訴你值不值得用量子。校正時，植入量子結構的資料 4 組全亮綠燈，古典對照 8 組沒有一組誤判成綠燈。兩個研究都公開在 GitHub。": "Our finals entry is the Quantum Fit-Check Clinic: it runs quantum methods and well-tuned classical methods on the same data, then uses statistical tests to give a red, yellow or green light on whether quantum is worth it. In calibration, all 4 datasets with planted quantum structure got green, and none of the 8 classical controls was falsely flagged green. Both projects are public on GitHub.",
+"決賽是海報展示加 5 分鐘評審問答。": "The final is a poster session with a 5-minute judges' Q&A."
 }

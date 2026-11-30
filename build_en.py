@@ -25,6 +25,7 @@ def convert(src, depth):
     out = ''.join(parts)
     out = re.sub(r'<li id="x-([\w-]+)"([^>]*?)data-short="[^"]*"', lambda m: f'<li id="x-{m.group(1)}"{m.group(2)}data-short="{SHORT.get(m.group(1), m.group(1))}"', out)
     out = out.replace('<html lang="zh-Hant">', '<html lang="en">')
+    out = out.replace('img/quantum-poster.jpg', 'img/quantum-poster-en.jpg')
     out = out.replace('hsu-juan-wei-resume-zh.pdf', 'hsu-juan-wei-resume-en.pdf').replace('img/share-zh.jpg', 'img/share-en.jpg')
     out = out.replace('content="https://johnny-0120.github.io/"', 'content="https://johnny-0120.github.io/en/"')
     # 檔案（圖片、字型、樣式、程式、履歷）多加一層 ../；頁面之間的連結不動，才會連到英文版的頁面
