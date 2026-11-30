@@ -616,7 +616,7 @@ html[lang="en"] .pg-label{letter-spacing:.06em}
 .pj-meta dt{font-size:12px;color:var(--ink-2);letter-spacing:.06em}
 .pj-meta dd{margin:4px 0 0;font-size:15px}
 .pj-links{margin-bottom:12px}
-.pj-sec{margin-top:52px}
+.pj-sec{margin-top:64px;padding:0}
 .pj-sec h2{font-family:var(--serif);font-size:26px;margin-bottom:16px}
 .pj-sec p,.pj-sec li{font-size:16.5px;line-height:1.9;color:var(--ink)}
 .pj-sec ul{padding-left:1.2em;margin:0}
