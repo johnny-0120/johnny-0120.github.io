@@ -35,6 +35,7 @@
   <dl class="pj-meta"><div><dt>時間</dt><dd>2026.10 起</dd></div><div><dt>狀態</dt><dd>已上線，精修中，還沒開始推廣</dd></div><div><dt>角色</dt><dd>發想、開發、維運（AI 輔助）</dd></div><div><dt>技術</dt><dd>TypeScript、React、Cloudflare Workers／D1／Vectorize、Google 登入、PWA 推播</dd></div><div><dt>資料量</dt><dd>10 月底搬家時一起搬了 5,228 筆公告</dd></div></dl>
   <p class="work-links pj-links"><a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener">打開網站 ↗</a><a href="https://github.com/johnny-0120/johnny-0120/blob/main/projects/cycu-opportunity-radar/README.md" target="_blank" rel="noopener">專案介紹 ↗</a></p>
   <section class="pj-sec"><h2>為什麼做</h2><p>學校的競賽、實習、獎學金公告分散在十幾個網站，常常是看到的時候已經截止了。</p></section>
+<section class="pj-sec"><h2>我自己也在用</h2><p>越南交流和職涯探索競賽，都是我從雷達上看到的。</p></section>
 <section class="pj-sec"><h2>做了什麼</h2><ul><li>每天自動抓學校的公開公告來源，補齊全文，再用 AI 分類標題、抓出截止日。</li><li>首頁有精選、截止時間表、收藏和重要提醒；手機可以裝成 App，收到推播。</li><li>「問問 AI」：跟它講自己的興趣和經驗，它會從公告裡挑適合的推薦。搜尋用 BM25 加語意搜尋，讓關鍵字不完全一樣也找得到。</li><li>首頁和分類插圖換成手繪風格的吉祥物「小雷」，有深色模式。</li></ul></section>
 <section class="pj-sec"><h2>遇到的難題</h2><ul><li>學校來源很多，常有某個網站逾時或回 503。抓取改成一個來源失敗不影響其他來源，也幫每個來源設了時間上限。</li><li>AI 分類每天有用量上限，所以分批處理、先存結果再確認，不會重複花額度。</li><li>10 月底把整個網站搬到 Cloudflare，5,228 筆資料搬完後兩邊的筆數和雜湊都核對過。</li></ul></section>
 

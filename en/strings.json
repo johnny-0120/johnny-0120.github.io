@@ -406,5 +406,15 @@
 "每天自動抓學校 16 個公開來源的公告，整理成可以搜尋的網站。已經上線，還在精修、還沒推廣。": "Collects notices from 16 public school sources every day into a searchable site. Live, still being refined and not promoted yet.",
 "比賽完賽。": "Finished the competition.",
 "用 ESP32 自己寫四軸飛控，再加一顆相機看地上的 AprilTag 找降落點。飛控、相機和機構都是我設計的，同學負責做降落傘。": "Our own quadcopter flight controller on an ESP32, plus a camera that reads an AprilTag on the ground to find the landing spot. I designed the flight controller, the camera system and the mechanism; a classmate made the parachute.",
-"高中那版單字網站整個重寫，加了程度測驗和老師端。已經上線，還在精修、還沒推廣，之後要給我的家教學生用。": "A full rewrite of my high school vocabulary site, adding a placement test and a teacher side. Live, still being refined and not promoted yet — it's for my tutoring students."
+"高中那版單字網站整個重寫，加了程度測驗和老師端。已經上線，還在精修、還沒推廣，之後要給我的家教學生用。": "A full rewrite of my high school vocabulary site, adding a placement test and a teacher side. Live, still being refined and not promoted yet — it's for my tutoring students.",
+"團隊合照": "Team photo",
+"火星任務競賽團隊合照": "Our Mission Mars team",
+"完賽，成果不理想": "Finished, but not the result we wanted",
+"我自己也在用": "I use it myself",
+"我自己也在用：越南交流和職涯探索競賽，都是從這裡看到的。": "I use it myself: it's where I found both the Vietnam exchange and the career exploration competition.",
+"越南交流和職涯探索競賽，都是我從雷達上看到的。": "I found both the Vietnam exchange and the career exploration competition on the radar.",
+"我試過網路上的單字工具，用完還是沒真正學起來，所以自己做一個。我最看重兩件事：用諧音幫忙記，因為對我來說最好記；還有讓老師看得到學生現在學到哪。": "I tried the vocabulary tools online and still didn't really learn the words, so I built my own. Two things matter most to me: sound-alike memory hooks, because they're what stick for me, and letting teachers see where each student is.",
+"比賽前一晚測試時燒壞一顆特殊馬達，臨時買不到替換，最後改成雙軸轉向，讓降落傘一直張著，用剩下的葉片控制方向。第一天晚上用的學校電腦被 BitLocker 鎖住，隔天借筆電花一到兩個小時把程式推回來，救回一部分。成果沒有很理想，但兩天都撐完了。之後關鍵零件我都會多備一份，程式做完一段就備份。": "The night before the competition a special motor burned out in testing and no replacement could be found in time, so we switched to two-axis steering, kept the parachute open and used the remaining propellers to steer. After day one, the school laptop I was using got locked by BitLocker; the next day I spent one to two hours on a borrowed laptop rebuilding the code and recovered part of it. The result wasn't what we hoped, but we made it through both days. Now I keep a spare of every key part and back up code after every step.",
+"比賽前一晚燒壞一顆特殊馬達，臨時買不到替換。先試三軸不穩，最後改成雙軸轉向，讓降落傘一直張著，用剩下的葉片控制方向。": "The night before the competition a special motor burned out and no replacement could be found in time. Three-axis flight was unstable, so we switched to two-axis steering, kept the parachute open and used the remaining propellers to steer.",
+"第一天晚上用的學校電腦被 BitLocker 鎖住，隔天借筆電花一到兩個小時把程式推回來，救回一部分。之後關鍵零件我都會多備一份，程式做完一段就備份。": "After day one, the school laptop I was using got locked by BitLocker. The next day I spent one to two hours on a borrowed laptop rebuilding the code and recovered part of it. Now I keep a spare of every key part and back up code after every step."
 }
