@@ -153,7 +153,7 @@ def page(p):
 </main>
 <footer class="foot"><p>© 2026 徐專洧。網站上的照片請勿轉用。</p><a href="../">回到首頁 ↑</a></footer>
 <div class="lightbox" hidden><button class="lb-close" aria-label="關閉">關閉 ✕</button><img alt=""></div>
-<script src="../main.js?v=31"></script>
+<script src="../main.js?v=32"></script>
 </body>
 </html>
 '''

@@ -42,7 +42,7 @@
 <main id="top">
 
 <section class="hero stage lamp-off" aria-label="Cover: the stage">
-  <img class="st-photo st-dark" src="../img/stage-solo.jpg" alt="">
+  <img class="st-photo st-dark" src="../img/stage-solo.jpg" alt="Hsu Juan Wei performing on stage">
   <div class="st-lit" aria-hidden="true"><img class="st-photo" src="../img/stage-solo.jpg" alt=""></div>
   <svg class="st-beam" aria-hidden="true"><defs><linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient></defs><polygon fill="url(#beamG)"/></svg>
   <div class="st-shade"></div>
@@ -387,6 +387,16 @@
 
   <div class="work-list">
     <article class="work">
+      <a href="https://github.com/johnny-0120/quantum-fit-check" target="_blank" rel="noopener"><img src="../img/quantum-poster-en.jpg" alt="Quantum Fit Check Clinic final poster" loading="lazy"></a>
+      <div>
+        <h3>Quantum Fit Check Clinic</h3>
+        <p><b>Why: </b>I wanted to know whether the quantum algorithm RQAOA can actually beat ordinary computers on real scheduling problems.</p>
+        <p><b>What: </b>Across 116 problem instances, the quantum method never reliably beat well-tuned classical methods. So I turned the comparison into a "fit-check clinic": both sides run on the same data, and statistical tests give a red, yellow or green light on whether quantum is worth using. In calibration, all 4 datasets with planted quantum structure got a green light, and none of the 8 classical controls was wrongly flagged.</p>
+        <p><b>Now: </b>Finalist in the National Smart Computing and Quantum Information Innovation Competition; the final is on December 4 at CYCU. The research is public on GitHub.</p>
+        <p class="work-links"><a href="https://github.com/johnny-0120/quantum-fit-check" target="_blank" rel="noopener">Quantum Fit Check ↗</a><a href="https://github.com/johnny-0120/rqaoa-applications" target="_blank" rel="noopener">RQAOA research ↗</a></p>
+      </div>
+    </article>
+    <article class="work">
       <a href="https://wordmemo.johnny970120.workers.dev/about" target="_blank" rel="noopener"><img src="../img/wordmemo.jpg?v=3" data-dark="../img/wordmemo-dark.jpg?v=3" alt="WordMemo home page" loading="lazy"></a>
       <div>
         <h3>WordMemo</h3>
@@ -417,6 +427,16 @@
       </div>
     </article>
     <article class="work">
+      <a href="projects/trc.html"><img src="../img/trc-xy.jpg" alt="3D render of the TRC XY balance module" loading="lazy"></a>
+      <div>
+        <h3>TRC XY balance module</h3>
+        <p><b>Why: </b>Warehouse robots often carry loads stacked high, so they can tip over when they turn or brake. Most sites just slow them down.</p>
+        <p><b>What: </b>Load cells at the four corners measure force and work out which way the load is about to tip; belts on the X and Y axes then move a counterweight to compensate. I handle the mechanical concept and build. Initial simulation: the static tipping threshold rises by about 11–12%.</p>
+        <p><b>Now: </b>Confirmed finalist in the Taiwan Robot Competition; we're about to start building the real thing.</p>
+        <p class="work-links"><a class="deep-link" href="projects/trc.html">Full story →</a></p>
+      </div>
+    </article>
+    <article class="work">
       <a href="https://johnny-0120.github.io/line-work-elf/" target="_blank" rel="noopener"><img src="../img/line-elf.jpg?v=3" data-dark="../img/line-elf-dark.jpg?v=3" alt="LINE Work Elf page" loading="lazy"></a>
       <div>
         <h3>LINE Work Elf</h3>
@@ -431,8 +451,8 @@
       <div>
         <h3>Chess review tool</h3>
         <p><b>Why: </b>After a game I wanted to know exactly where I lost it.</p>
-        <p><b>What: </b>Type a Chess.com or Lichess username to pick a game, or paste a PGN. Stockfish runs right in the browser and grades every move from best to blunder. The mascot, Bing Bing, explains what went wrong and what to play instead, and the app scores both players' accuracy. It has several board and piece styles, installs as an app, and has light and dark modes.</p>
-        <p><b>Now: </b>Live, free and no sign-up. I still use it after my own games.</p>
+        <p><b>What: </b>Enter a Chess.com or Lichess username to pick a game, or paste a PGN. Stockfish runs right in the browser and grades every move from "Best" to "Blunder"; the mascot Bingbing explains what went wrong and what to play instead, then works out both players' accuracy. On a mistake it automatically draws the better move, and you can tap "Play this line" to keep going from there while the engine answers for your opponent. Several board and piece styles, installable as an app, with dark and light modes.</p>
+        <p><b>Now: </b>Live and free, no sign-in needed. Sign in with Google and your analyzed games are saved, so you can see them on any phone or computer. I still use it after my own games.</p>
         <p class="work-links"><a href="https://chess-review.johnny970120.workers.dev" target="_blank" rel="noopener">Open the site ↗</a><a href="https://github.com/johnny-0120/chess_app" target="_blank" rel="noopener">Code ↗</a></p>
       </div>
     </article>
@@ -552,6 +572,6 @@
   <img alt="">
 </div>
 
-<script src="../main.js?v=31"></script>
+<script src="../main.js?v=32"></script>
 </body>
 </html>

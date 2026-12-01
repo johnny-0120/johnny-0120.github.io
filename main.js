@@ -260,13 +260,19 @@ if (fine && !calm) {
         if (!done) ok = false;
       }
       if (ok) { placed.forEach(p => { const it = items[p.i]; it.x = p.x; it.y = p.y; }); placedOk = true; break; }
+      if (mobile) continue;                       // 手機不拉長，免得名字被推到第二、三個畫面
       y1 += 80;                                   // 放不下就把舞台拉長一點再試
-      if (!mobile) st.style.minHeight = (y1 + 30) + 'px';
+      st.style.minHeight = (y1 + 30) + 'px';
     }
     if (!placedOk) {                               // 保險：真的放不下就排成不重疊的格子
-      const cols = mobile ? 3 : 4, cw = (x1 - x0) / cols, rh = Math.max(...sizes.map(s => s[1]));
-      items.forEach((it, i) => { it.x = x0 + cw * (i % cols + 0.5); it.y = y0 + rh * (Math.floor(i / cols) + 0.5); });
-      y1 = y0 + rh * Math.ceil(n / cols);
+      const cols = mobile ? 3 : 4, cw = (x1 - x0) / cols, rows = Math.ceil(n / cols);
+      // 手機：照片那塊高度平均分給每一排（日期平常是收起來的，不用留它的高度）
+      const rh = mobile ? (y1 - y0) / rows : Math.max(...sizes.map(s => s[1]));
+      items.forEach((it, i) => {
+        const r = Math.floor(i / cols), shift = mobile ? (r % 2 ? 0.08 : -0.08) * cw : 0;  // 手機一排左一排右，看起來比較散
+        it.x = x0 + cw * (i % cols + 0.5) + shift; it.y = y0 + rh * (r + 0.5);
+      });
+      y1 = y0 + rh * rows;
       if (!mobile) st.style.minHeight = (y1 + 30) + 'px';
     }
     if (mobile) program.style.paddingTop = (y1 + 28) + 'px';
