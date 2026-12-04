@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子健檢門診｜徐專洧</title>
+<meta name="description" content="你的資料值不值得用量子電腦？放一小份資料進來，讓量子方法和最強的古典方法在同一份資料上正面比，用紅黃綠燈告訴你答案。全國智慧運算與量子資訊創新應用競賽決賽佳作。">
+<meta property="og:title" content="量子健檢門診｜徐專洧">
+<meta property="og:description" content="你的資料值不值得用量子電腦？放一小份資料進來，讓量子方法和最強的古典方法在同一份資料上正面比，用紅黃綠燈告訴你答案。全國智慧運算與量子資訊創新應用競賽決賽佳作。">
+<meta property="og:image" content="https://johnny-0120.github.io/img/share-zh.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=42">
+</head>
+<body class="pj">
+<header class="bar">
+  <a class="bar-name" href="../">徐專洧</a>
+  <nav class="bar-nav" id="nav" aria-label="主選單">
+    <a href="../#works">作品</a>
+    <a href="../#timeline">經歷</a>
+    <a href="../#contact">聯絡</a>
+  </nav>
+  <div class="bar-right">
+    <a class="lang-btn" href="../en/projects/quantum.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <button class="theme-btn" type="button" aria-label="切換深色／淺色模式"><span class="ico"></span><span class="lbl">深色</span></button>
+  </div>
+</header>
+<main class="pj-main">
+  <a class="pj-back" href="../#works">← 回到作品</a>
+  <p class="pj-kind">軟體・研究</p>
+  <h1 class="pj-title">量子健檢門診</h1>
+  <p class="pj-lede">你的資料值不值得用量子電腦？放一小份資料進來，讓量子方法和最強的古典方法在同一份資料上正面比，用紅、黃、綠燈告訴你答案。量子打不贏，就直接說不要用，並推薦該用哪個方法。</p>
+  <figure class="pj-cover"><a href="https://johnny-0120.github.io/quantum-fit-check/" target="_blank" rel="noopener"><img src="../img/qfc-site.jpg" alt="量子適用性健檢網站首頁"></a></figure>
+  <dl class="pj-meta"><div><dt>比賽</dt><dd>2026 全國智慧運算與量子資訊創新應用競賽</dd></div><div><dt>組別</dt><dd>量子計算｜創意構想組</dd></div><div><dt>成績</dt><dd>決賽佳作</dd></div><div><dt>時間</dt><dd>2026.11–12</dd></div></dl>
+  <p class="work-links pj-links"><a href="https://johnny-0120.github.io/quantum-fit-check/" target="_blank" rel="noopener">打開健檢網站 ↗</a><a href="https://github.com/johnny-0120/quantum-fit-check" target="_blank" rel="noopener">原始碼 ↗</a><a href="https://github.com/johnny-0120/rqaoa-applications" target="_blank" rel="noopener">RQAOA 研究 ↗</a></p>
+
+  <section class="pj-sec"><h2>為什麼做</h2><p>一開始我只想知道：量子演算法 RQAOA 在真實的排程問題上，到底能不能贏過一般電腦的方法。我試了汽車噴漆換色、MAX-k-CUT、三色問題、Wi-Fi 頻道規劃，總共 116 個題目，量子方法沒有穩定贏過調好參數的傳統方法。</p><p>與其硬找一個量子會贏的例子，不如把這套比較流程做成工具，讓別人在花錢、花時間之前，先檢查自己的問題適不適合用量子。</p></section>
+<section class="pj-sec"><h2>怎麼用</h2><ul><li>選一份資料：點範例按鈕，或把自己的 CSV 拖進去，建議 50–300 筆。</li><li>確認要檢查什麼：系統會自動判斷是最佳化、分類還是分布學習。</li><li>按「開始健檢」，看燈號：綠燈值得再測，黃燈打平，紅燈直接用古典方法就好。</li><li>資料只在你的瀏覽器裡計算，不會上傳。資料比較大的話，可以改用 Colab 版。</li></ul></section>
+<section class="pj-sec"><h2>能檢查什麼</h2><ul><li>最佳化：QAOA、RQAOA、量子退火、VQE 等，對上窮舉、模擬退火、禁忌搜尋、半定規劃。</li><li>分類：量子核函數、變分量子分類器，對上邏輯回歸、隨機森林、神經網路等。</li><li>分布學習：量子生成模型，對上 Chow-Liu 樹、伯努利混合等古典模型。</li><li>總共 13 種量子方法、17 種古典方法，也有公開研究資料和量子實驗資料的示範。</li></ul></section>
+<section class="pj-sec"><h2>怎麼判斷輸贏</h2><ul><li>不是看單次分數高低，而是用統計檢定。以分類為例：外層 5 折、重複 3 次的交叉驗證，前處理和選模型都只用訓練資料，避免偷看答案。</li><li>綠燈的條件是量子顯著比較好（單尾 p &lt; 0.05），而且至少贏 1 個百分點。</li><li>先拿答案已知的資料校正：植入量子結構的 4 組資料全亮綠燈，古典規則產生的 8 組沒有一組被誤判成綠燈。</li></ul></section>
+<section class="pj-sec"><h2>老實說的限制</h2><ul><li>量子部分都是在一般電腦上的無雜訊模擬，沒有上量子硬體。綠燈代表值得再測，不代表量子優勢。</li><li>能完整模擬的規模很小，這個規模古典方法一定解得出來，所以小型最佳化幾乎都是紅燈。它是篩檢工具，主要用途是先排除不需要量子的情況。</li></ul></section>
+<section class="pj-sec"><h2>決賽</h2><p>12 月 4 日在中原大學決賽，海報展示加評審問答，最後拿到量子計算創意構想組佳作，獎金 3,000 元。</p></section>
+
+  <section class="pj-sec"><h2>照片</h2><div class="masonry"><button class="ph"><img src="../img/quantum-award.jpg" alt="徐專洧舉著量子競賽佳作看板" loading="lazy"></button><button class="ph"><img src="../img/quantum-poster.jpg" alt="量子健檢門診決賽海報" loading="lazy"></button><button class="ph"><img src="../img/quantum-award-team.jpg" alt="量子競賽決賽領獎合照" loading="lazy"></button><button class="ph"><img src="../img/cert-quantum.jpg" alt="2026 全國智慧運算與量子資訊創新應用競賽入圍證明" loading="lazy"></button></div></section>
+  <nav class="pj-more"><p>其他作品</p><a href="wordmemo.html">WordMemo 單字記憶</a><a href="radar.html">中原機會雷達</a><a href="mars.html">火星車降落機</a><a href="trc.html">TRC XY 平衡模塊</a></nav>
+</main>
+<footer class="foot"><p>© 2026 徐專洧。網站上的照片請勿轉用。</p><a href="../">回到首頁 ↑</a></footer>
+<div class="lightbox" hidden><button class="lb-close" aria-label="關閉">關閉 ✕</button><img alt=""></div>
+<script src="../main.js?v=32"></script>
+</body>
+</html>
