@@ -30,13 +30,13 @@ PROJECTS = [
         '測試時發現一般老師可以把別人的學生拉進自己的班級，這是權限漏洞，修掉了。',
       ]),
     ],
-    'photos': [('img/wordmemo.jpg?v=3', 'WordMemo 首頁'), ('img/ai-report.jpg', 'AI 造句批改')],
+    'photos': [('img/wordmemo.jpg?v=3', 'WordMemo 首頁')],  # AI 造句批改截圖（img/ai-report.jpg）還沒有，有了再加回來
   },
   {
     'slug': 'radar', 'title': '中原機會雷達', 'kind': '軟體',
     'lede': '每天自動整理中原大學十幾個公開來源的競賽、實習、獎學金、出國和講座公告，做成能搜尋、看截止日、請 AI 推薦的網站。',
-    'cover': 'img/radar.jpg?v=3', 'cover_dark': 'img/radar-dark.jpg?v=3',
-    'meta': [('時間', '2026.10 起'), ('狀態', '已上線，精修中，還沒開始推廣'), ('角色', '發想、開發、維運（AI 輔助）'), ('技術', 'TypeScript、React、Cloudflare Workers／D1／Vectorize、Google 登入、PWA 推播'), ('資料量', '10 月底搬家時一起搬了 5,228 筆公告')],
+    'cover': 'img/radar.jpg?v=4', 'cover_dark': 'img/radar-dark.jpg?v=4',
+    'meta': [('時間', '2026.10 起'), ('狀態', '已上線，精修中，還沒開始推廣'), ('角色', '發想、開發、維運（AI 輔助）'), ('技術', 'TypeScript、React、Cloudflare Workers／D1／Vectorize、Google 登入、PWA 推播'), ('資料量', '10 月底搬家時一起搬了 5,228 筆公告'), ('目前', '首頁顯示整理了 1,349 則公告（2026.12.15）')],
     'links': [('打開網站 ↗', 'https://cycu-radar-app.johnny970120.workers.dev'), ('專案介紹 ↗', 'https://github.com/johnny-0120/johnny-0120/blob/main/projects/cycu-opportunity-radar/README.md')],
     'sections': [
       ('為什麼做', ['學校的競賽、實習、獎學金公告分散在十幾個網站，常常是看到的時候已經截止了。']),
@@ -46,6 +46,10 @@ PROJECTS = [
         '首頁有精選、截止時間表、收藏和重要提醒；手機可以裝成 App，收到推播。',
         '「問問 AI」：跟它講自己的興趣和經驗，它會從公告裡挑適合的推薦。搜尋用 BM25 加語意搜尋，讓關鍵字不完全一樣也找得到。',
         '首頁和分類插圖換成手繪風格的吉祥物「小雷」，有深色模式。',
+        '首頁的「你現在想…」：點賺錢／拿獎金、出國看看、學新技能、累積作品、找實習或試試創業，小雷就從公告裡挑出還能參加的機會，先列最快截止的。',
+        '截止時間表可以同時看公告截止、活動日期和自己的 iLearning 課程期限。',
+        '探索頁多了「學業機會」，整理免修、抵免和學分相關的公告。',
+        '公告內文會自動分大標、小標，加上「重點速覽」；詳情頁有「立即報名」按鈕。',
       ]),
       ('遇到的難題', [
         '學校來源很多，常有某個網站逾時或回 503。抓取改成一個來源失敗不影響其他來源，也幫每個來源設了時間上限。',
@@ -53,7 +57,7 @@ PROJECTS = [
         '10 月底把整個網站搬到 Cloudflare，5,228 筆資料搬完後兩邊的筆數和雜湊都核對過。',
       ]),
     ],
-    'photos': [('img/radar.jpg?v=3', '中原機會雷達首頁'), ('img/radar-calendar.jpg', '截止時間表'), ('img/radar-ai.jpg', '問問 AI'), ('img/radar-mobile.jpg', '手機版首頁')],
+    'photos': [('img/radar.jpg?v=4', '中原機會雷達首頁'), ('img/radar-explore.jpg?v=4', '探索機會'), ('img/radar-calendar.jpg?v=4', '截止時間表'), ('img/radar-ai.jpg?v=4', '問問 AI'), ('img/radar-mobile.jpg?v=4', '手機版首頁')],
   },
   {
     'slug': 'mars', 'title': '火星車降落機', 'kind': '硬體',
@@ -76,6 +80,7 @@ PROJECTS = [
         '第一天晚上用的學校電腦被 BitLocker 鎖住，隔天借筆電花一到兩個小時把程式推回來，救回一部分。之後關鍵零件我都會多備一份，程式做完一段就備份。',
       ]),
     ],
+    'model3d': True,
     'photos': [('img/mars-rover.jpg', '完成的機體'), ('img/mars-crew.jpg', '團隊合照'), ('img/mars-field.jpg', '比賽場地上的機體'), ('img/mars-build.jpg', '組裝'), ('img/mars-day.jpg', '比賽當天在場邊調整'), ('img/cert-mars.jpg', '參賽證明')],
   },
   {
@@ -96,6 +101,39 @@ PROJECTS = [
     ],
     'photos': [('img/trc-xy.jpg', '整體 3D 圖'), ('img/trc-xy-top.jpg', '俯視圖'), ('img/trc-xy-side.jpg', '側面')],
   },
+  {
+    'slug': 'tdtu', 'title': '越南孫德勝大學（TDTU）國際交流', 'kind': '國際交流', 'work': False,
+    'lede': '五天在胡志明市：逛市區、剛好碰上越南文化節；到孫德勝大學參觀實驗室、用英文做 PID 學術討論、踢足球友誼賽；第四天自己報了湄公河一日遊。',
+    'cover': 'img/tdtu-ilove.jpg',
+    'meta': [('時間', '2026.11.23 – 11.27'), ('地點', '越南胡志明市、孫德勝大學（TDTU）、湄公河'), ('身分', '錄取電資學士班的海外參訪')],
+    'links': [],
+    'sections': [
+      ('怎麼去的', ['這個交流是我從自己做的機會雷達上看到的。用做過的影像辨識專案和剪片經驗申請，錄取電資學士班的海外參訪。']),
+      ('在 TDTU 的一天', [
+        '參觀系所和實驗室，最有印象的是無人機實驗室。他們做了一架四軸無人機，想做到可以追蹤飛彈的感覺。因為我在火星競賽也做過無人機，就跟他們討論了很多，也留了聯絡方式，之後想和他們合作。',
+        '工程實驗室裡大多是教學用的器具，有很多做實驗和觀測的工具。',
+        '中午對方的同學約我們一起去吃飯，跟著去外面當地人吃的地方，吃了一道類似豬排飯的料理，還喝了草莓奶昔，便宜又好喝。',
+        '下午是學術交流。我們這組負責 PID，全程用英文和他們的學生討論：他們畫流程圖，我們提供想法。',
+        '最後是足球友誼賽。我們好像有拿到 1 分，但基本上是被打爆。之前沒踢過足球，踢起來非常有趣。',
+      ]),
+      ('我的心得', [
+        '這次學術討論的成效沒有非常好，因為我們有些人一開始不知道題目在做什麼，而這些內容對方上課都學過。下次交流如果題目可以先給，就知道要準備什麼，過程中也不會那麼無助。',
+        '很幸運剛好碰上越南文化節，煙火我錄了全程 15 分鐘，人潮也非常誇張。',
+        '公園裡好多人在踢藤球，台灣幾乎看不到；統一宮有點像我們的中正紀念堂；越南物價跟台灣差不多。',
+        '湄公河一日遊認識了一位去過好多國家的澳洲背包客，一起抱了蟒蛇；也認識一位做 IT 顧問的印度公司 CEO，交換了 LinkedIn。能在這種地方遇到一個 CEO 真的很幸運。',
+      ]),
+      ('五天的行程', [
+        '11/23　飛到胡志明市，吃春捲和炸春捲，晚上上 Landmark 81 看夜景。',
+        '11/24　中央郵局、粉紅教堂、書街、統一宮，晚上剛好碰上越南文化節。',
+        '11/25　到孫德勝大學：無人機實驗室、PID 英文討論、足球友誼賽。',
+        '11/26　自己報湄公河一日遊：寺廟、椰子糖、騎腳踏車、手划船、餵鱷魚、抱蟒蛇。',
+        '11/27　返臺。',
+      ]),
+    ],
+    'photos': [('img/tdtu-ilove.jpg', 'I love TDTU 合照'), ('img/tdtu-drone.jpg', 'TDTU 無人機實驗室'), ('img/tdtu-workshop.jpg', 'TDTU 與中原學術交流研討會'), ('img/tdtu-lab.jpg', 'TDTU 自動化實驗設備'), ('img/tdtu-football.jpg', '足球友誼賽'),
+               ('img/vn-postoffice.jpg', '胡志明市中央郵局'), ('img/vn-bookstreet.jpg', '胡志明市書街'), ('img/vn-palace.jpg', '統一宮前合照'), ('img/vn-cityhall.jpg', '市政廳夜景'), ('img/vn-landmark81.jpg', 'Landmark 81 夜景'),
+               ('img/vn-boat-selfie.jpg', '湄公河船上自拍'), ('img/vn-canal.jpg', '湄公河椰林水道'), ('img/vn-buddha.jpg', '永長寺臥佛'), ('img/vn-boat-group.jpg', '湄公河回程船上合照')],
+  },
 ]
 
 def e(t): return html.escape(t, quote=True)
@@ -110,7 +148,18 @@ def page(p):
         if len(paras) > 1: body = f'<ul>{body}</ul>'
         secs += f'<section class="pj-sec"><h2>{e(h)}</h2>{body}</section>\n'
     photos = ''.join(f'<button class="ph"><img src="../{e(s)}" alt="{e(a)}" loading="lazy"></button>' for s, a in p['photos'])
-    others = ''.join(f'<a href="{q["slug"]}.html">{e(q["title"])}</a>' for q in PROJECTS if q is not p)
+    # 量子健檢門診的頁面是手寫的（projects/quantum.html），不在 PROJECTS 裡，但一樣列在「其他作品」第一個
+    others = '<a href="quantum.html">量子健檢門診</a>' + ''.join(f'<a href="{q["slug"]}.html">{e(q["title"])}</a>' for q in PROJECTS if q is not p and q.get('work', True))
+    imap = '\n<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>' if p.get('model3d') else ''
+    m3d = '''
+  <section class="pj-sec"><h2>3D 模型</h2><p>外艙、上蓋和螺旋槳護架都是我自己建模、再拿去 3D 列印的。可以拖曳轉過來看。</p>
+    <figure class="m3d">
+      <div class="m3d-tabs" role="tablist" aria-label="選零件"><button type="button" role="tab" data-part="mars-shell" aria-selected="true">外艙</button><button type="button" role="tab" data-part="mars-lid" aria-selected="false">上蓋</button><button type="button" role="tab" data-part="mars-guard" aria-selected="false">螺旋槳護架</button></div>
+      <div class="m3d-view"><img class="m3d-fallback" src="../img/mars-rover.jpg" alt="完成的機體"></div>
+      <figcaption class="m3d-hint">往下捲就會載入 3D 模型</figcaption>
+    </figure>
+  </section>
+''' if p.get('model3d') else ''
     return f'''<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -124,7 +173,7 @@ def page(p):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=42">
+<link rel="stylesheet" href="../style.css?v=47">{imap}
 </head>
 <body class="pj">
 <header class="bar">
@@ -140,24 +189,24 @@ def page(p):
   </div>
 </header>
 <main class="pj-main">
-  <a class="pj-back" href="../#works">← 回到作品</a>
+  <a class="pj-back" href="../{'#works' if p.get('work', True) else '#x-tdtu'}">{'← 回到作品' if p.get('work', True) else '← 回到經歷'}</a>
   <p class="pj-kind">{e(p["kind"])}</p>
   <h1 class="pj-title">{e(p["title"])}</h1>
   <p class="pj-lede">{e(p["lede"])}</p>
   <figure class="pj-cover"><img src="../{e(p["cover"])}"{dark} alt="{e(p["title"])}"></figure>
   <dl class="pj-meta">{meta}</dl>
   {f'<p class="work-links pj-links">{links}</p>' if links else ''}
-  {secs}
+  {secs}{m3d}
   <section class="pj-sec"><h2>照片</h2><div class="masonry">{photos}</div></section>
   <nav class="pj-more"><p>其他作品</p>{others}</nav>
 </main>
 <footer class="foot"><p>© 2026 徐專洧。網站上的照片請勿轉用。</p><a href="../">回到首頁 ↑</a></footer>
 <div class="lightbox" hidden><button class="lb-close" aria-label="關閉">關閉 ✕</button><img alt=""></div>
-<script src="../main.js?v=32"></script>
+<script src="../main.js?v=39"></script>
 </body>
 </html>
 '''
 
 for p in PROJECTS:
-    (here / 'projects' / f'{p["slug"]}.html').write_text(page(p), encoding='utf-8')
+    (here / 'projects' / f'{p["slug"]}.html').write_text(page(p), encoding='utf-8', newline='\n')
     print('projects/' + p['slug'] + '.html')

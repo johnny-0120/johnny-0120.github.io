@@ -1,8 +1,77 @@
 // 介面文字：中文版、英文版共用同一支程式
 const EN = (document.documentElement.lang || '').startsWith('en');
 const T = EN
-  ? { menu: 'Menu', close: 'Close', dark: 'Dark', light: 'Light', go: 'See this one ↓', all: 'You found them all. If you want to talk, the contact details are at the bottom.', more: 'Keep moving the light, there is more on stage.' }
-  : { menu: '選單', close: '關閉', dark: '深色', light: '淺色', go: '看這段經歷 ↓', all: '全部找到了。想聊聊的話，到最下面的聯絡區找我', more: '繼續移動燈光，台上還有別的' };
+  ? { menu: 'Menu', close: 'Close', dark: 'Dark', light: 'Light', go: 'See this one ↓', open: 'Open the project page →', swipe: 'Swipe the photo to browse projects', see: 'Tap for details', model: 'Tap the photo to load the 3D model', parts: ['Shell', 'Lid', 'Propeller guard'], all: 'You found them all. If you want to talk, the contact details are at the bottom.', more: 'Keep moving the light, there is more on stage.' }
+  : { menu: '選單', close: '關閉', dark: '深色', light: '淺色', go: '看這段經歷 ↓', open: '打開作品頁 →', swipe: '左右滑照片，換作品看', see: '點這裡看介紹', model: '點一下照片載入 3D 模型', parts: ['外艙', '上蓋', '螺旋槳護架'], all: '全部找到了。想聊聊的話，到最下面的聯絡區找我', more: '繼續移動燈光，台上還有別的' };
+
+// 3D：首頁舞台的光塵、作品頁的模型。要用到才載入 three.js，載不到就維持原本的樣子
+const BASE = new URL('.', document.currentScript.src).href;
+function load3d(file, el, ...args) {
+  import(BASE + 'tools/three3d/src/' + file + '?v=8').then(m => m.default(el, ...args)).catch(() => {});
+}
+const LITE3D = (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900) || !!navigator.connection?.saveData;
+document.querySelectorAll('.m3d').forEach(box => {
+  // 手機：先放照片，點一下才載入 3D，不在背景一直跑
+  if (LITE3D) {
+    const hint = box.querySelector('.m3d-hint'), view = box.querySelector('.m3d-view');
+    hint.textContent = EN ? 'Tap the photo to load the 3D model' : '點一下照片載入 3D 模型';
+    view.style.cursor = 'pointer';
+    view.addEventListener('click', () => load3d('model3d.js', box, BASE), { once: true });
+    return;
+  }
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); load3d('model3d.js', box, BASE);
+  }, { rootMargin: '300px' });
+  io.observe(box);
+});
+// 手機（觸控、螢幕短邊小於 900px）實測 3D 會卡，改成顯示靜態照片；省流量模式、減少動態也一樣
+const LITE = (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900)
+  || matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
+(() => {
+  const st = document.querySelector('.hero.stage');
+  if (!st || LITE || innerWidth < 900) return;   // 窄視窗用手機版排法，不疊 3D
+  const go = () => setTimeout(() => load3d('stage3d.js', st, BASE), 400);
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+})();
+
+// 首頁捲動故事：算出捲到哪（--p），切換說明文字；能動畫才釘住、載入 3D
+(() => {
+  const sec = document.querySelector('.story');
+  if (!sec) return;
+  if (LITE) {
+    // 手機：不釘住捲動，照片＋四段文字排開；照片點一下才載入真的 3D 外艙模型，可以換零件、用手指轉
+    const view = sec.querySelector('.story-view'), photo = sec.querySelector('.story-photo');
+    sec.classList.add('m3d', 'm3d-lite');
+    view.classList.add('m3d-view'); photo.classList.add('m3d-fallback');
+    view.insertAdjacentHTML('beforebegin', `<div class="m3d-tabs" role="tablist">${['mars-shell', 'mars-lid', 'mars-guard'].map((k, i) => `<button type="button" role="tab" data-part="${k}" aria-selected="${!i}">${T.parts[i]}</button>`).join('')}</div>`);
+    view.insertAdjacentHTML('afterend', `<p class="m3d-hint">${T.model}</p>`);
+    view.addEventListener('click', () => load3d('model3d.js', sec, BASE), { once: true });
+    // 四段文字：捲到哪一段就亮哪一段
+    const steps = [...sec.querySelectorAll('.story-steps li')];
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
+    steps.forEach(li => io.observe(li));
+    return;
+  }
+  sec.classList.add('pinned');
+  const steps = [...sec.querySelectorAll('.story-steps li')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const b = sec.getBoundingClientRect(), span = b.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -b.top / span));
+    sec.style.setProperty('--p', p.toFixed(4));
+    const i = Math.min(steps.length - 1, Math.floor(p * steps.length));
+    steps.forEach((li, k) => li.classList.toggle('on', k === i));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); load3d('story3d.js', sec, BASE);
+  }, { rootMargin: '600px' });
+  io.observe(sec);
+})();
 
 // 中／英切換：保留現在看到的段落
 document.querySelectorAll('.lang-btn').forEach(a => a.addEventListener('click', e => {
@@ -87,7 +156,7 @@ applyTheme();
   const st = document.querySelector('.hero.stage');
   if (!st) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.classList.remove('lamp-off'); return; }
-  setTimeout(() => { st.classList.remove('lamp-off'); st.classList.add('lamp-on'); }, 350);
+  setTimeout(() => { st.classList.remove('lamp-off'); st.classList.add('lamp-on'); }, 120);
 })();
 
 const fine = matchMedia('(pointer: fine)').matches;
@@ -219,7 +288,7 @@ if (fine && !calm) {
     propsBox.appendChild(b);
     const it = { li, el: b, title, time: b.querySelector('span').textContent, desc: li.querySelector('h3 + p')?.textContent.trim() || '', st: li.querySelector('.st')?.outerHTML || '', got: saved.includes(idOf(li)) || saved.includes(title), x: 0, y: 0, lit: 0 };
     if (it.got) b.classList.add('got');
-    b.addEventListener('click', e => { e.stopPropagation(); if (it.lit > 0.5 || it.got || e.detail === 0) call(it); else aim(it.x, it.y); });
+    b.addEventListener('click', e => { e.stopPropagation(); if (mobile) { call(it); cueSheet(it); } else if (it.lit > 0.5 || it.got || e.detail === 0) call(it); else aim(it.x, it.y); });
     b.addEventListener('focus', () => { aim(it.x, it.y); lastMove = performance.now() + 60000; });
     b.addEventListener('blur', () => { lastMove = performance.now(); });
     return it;
@@ -236,6 +305,27 @@ if (fine && !calm) {
     W = st.clientWidth; mobile = W < 900;
     const program = st.querySelector('.program');
     program.style.paddingTop = ''; st.style.minHeight = '';
+    // 手機：經歷不散在照片上（會疊在一起、把名字擠下去），改成節目單下面的兩欄清單，樣式在 style.css 的 .m-list
+    st.classList.toggle('m-list', mobile);
+    // 桌機：一開始就把說明區撐到最高（量過每一則經歷展開的高度），點了之後舞台不會變高、照片不會跳
+    line.style.minHeight = '';
+    if (!mobile) {
+      const probe = line.cloneNode(false); probe.removeAttribute('aria-live'); probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;visibility:hidden;left:0;width:' + line.offsetWidth + 'px';
+      line.parentNode.appendChild(probe);
+      let hMax = line.offsetHeight;
+      for (const it of items) {
+        probe.innerHTML = `<p class="k">CUE 00 / 00　${it.time}</p><h3></h3><p class="d"></p><button class="go" type="button">${T.go}</button><p class="again">${T.more.length > T.all.length ? T.more : T.all}</p>`;
+        probe.querySelector('h3').textContent = it.title; probe.querySelector('.d').textContent = it.desc;
+        hMax = Math.max(hMax, probe.offsetHeight);
+      }
+      probe.remove(); line.style.minHeight = hMax + 'px';
+    }
+    if (mobile) {
+      items.forEach(it => { it.el.style.left = it.el.style.top = it.el.style.width = it.el.style.opacity = ''; it.x = it.y = -9999; });
+      H = st.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      return;
+    }
     // 先量每個標籤的大小（用最大的狀態量，日期也算進去）
     items.forEach(it => { it.el.style.width = 'auto'; it.el.classList.add('measure'); });
     const sizes = items.map(it => { const r = it.el.getBoundingClientRect(); return [Math.ceil(r.width) + 14, Math.ceil(r.height) + 12]; });
@@ -281,26 +371,42 @@ if (fine && !calm) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }
 
+  // 手機版照片那一塊的高度（和 style.css 的 .m-list 一致），追光燈只在這塊裡移動
+  const PH = () => Math.min(innerHeight * 0.62, 560);
+  function jump(li) {
+    const d = li.querySelector('details'); if (d) d.open = true;
+    li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: mobile ? 'start' : 'center' });   // 手機展開後比螢幕高，對齊頂端才看得到標題
+    li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash');
+  }
+
   // 追光燈：滑鼠帶著走，沒動的時候自己在台上搜尋
   let sx = 0, sy = 0, tx = 0, ty = 0, R = 170, lastMove = -1e9, t0 = performance.now(), hot = null;
-  function aim(x, y) { tx = x; ty = y; lastMove = performance.now(); }
+  let manualAt = 0;
+  function aim(x, y) { tx = x; ty = y; lastMove = manualAt = performance.now(); }
   st.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const b = st.getBoundingClientRect(); aim(e.clientX - b.left, e.clientY - b.top);
   });
+  // 手機：手指點或左右拖曳照片，燈就跟著走
+  let touching = false;
   st.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') return;
+    touching = true; const b = st.getBoundingClientRect(); aim(e.clientX - b.left, e.clientY - b.top);
+  });
+  st.addEventListener('pointermove', e => {
+    if (!touching || e.pointerType === 'mouse') return;
     const b = st.getBoundingClientRect(); aim(e.clientX - b.left, e.clientY - b.top);
   });
+  ['pointerup', 'pointercancel'].forEach(t => st.addEventListener(t, () => { touching = false; }));
 
   function frame(now) {
     if (st.classList.contains('showing')) {           // 正在介紹某件作品：燈打在舞台中央
-      tx = mobile ? W * 0.5 : W * 0.7; ty = mobile ? H * 0.22 : H * 0.48;
+      tx = mobile ? W * 0.5 : W * 0.7; ty = mobile ? PH() * 0.45 : H * 0.48;
     } else if (now - lastMove > 2600 && !calm) {                 // 閒置：追光燈在台上畫 8 字找人
       const t = (now - t0) / 1000;
-      const cx = mobile ? W * 0.5 : W * 0.72, cy = mobile ? H * 0.25 : H * 0.5;
+      const cx = mobile ? W * 0.5 : W * 0.72, cy = mobile ? PH() * 0.42 : H * 0.5;
       tx = cx + Math.sin(t * 0.55) * W * (mobile ? 0.32 : 0.2);
-      ty = cy + Math.sin(t * 1.1) * H * (mobile ? 0.15 : 0.28);
+      ty = cy + Math.sin(t * 1.1) * (mobile ? PH() * 0.2 : H * 0.28);
     }
     const k = calm ? 1 : 0.12;
     sx += (tx - sx) * k; sy += (ty - sy) * k;
@@ -311,7 +417,7 @@ if (fine && !calm) {
     const lx = W * (mobile ? 0.5 : 0.62), ly = -40, ang = Math.atan2(sy - ly, sx - lx), px = Math.cos(ang + Math.PI / 2) * R * 0.9, py = Math.sin(ang + Math.PI / 2) * R * 0.9;
     poly.setAttribute('points', `${lx - 6},${ly} ${lx + 6},${ly} ${sx + px},${sy + py} ${sx - px},${sy - py}`);
     hot = null;
-    for (const it of items) {
+    if (!mobile) for (const it of items) {
       const d = Math.hypot(it.x - sx, it.y - sy);
       it.lit = Math.max(0, Math.min(1, (R * 0.95 - d) / (R * 0.35)));
       it.el.style.opacity = it.el === document.activeElement ? 1 : Math.max(it.lit, it.got ? 0.55 : 0);
@@ -323,6 +429,7 @@ if (fine && !calm) {
 
   function call(it) {
     it.got = true; it.el.classList.add('got');
+    st.dispatchEvent(new CustomEvent('cue'));
     try { localStorage.setItem('cueFound', JSON.stringify(items.filter(i => i.got).map(i => idOf(i.li)))); } catch (e) {}
     const got = items.filter(i => i.got).length;
     line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop');
@@ -362,6 +469,7 @@ if (fine && !calm) {
     });
     btn.addEventListener('focus', () => showPhoto(btn.dataset.img, '50% 45%'));
     btn.addEventListener('click', () => {
+      if (mobile) { workSheet(btn); return; }
       if (btn.dataset.page) { location.href = btn.dataset.page; return; }
       const li = document.querySelector(btn.dataset.target);
       if (!li) return;
@@ -374,8 +482,124 @@ if (fine && !calm) {
     pgItems.forEach(b => b.classList.remove('on'));
     showPhoto(base, '');
   });
+  // 手機：點經歷或作品，從下方拉出一張卡片（照片打燈、說明、按鈕），不用整頁跳走
+  const sheet = document.createElement('div');
+  sheet.className = 'm-sheet'; sheet.hidden = true;
+  sheet.innerHTML = `<div class="m-sheet-bg"></div><div class="m-sheet-card" role="dialog" aria-modal="true"><div class="m-sheet-grip" aria-hidden="true"></div><div class="m-sheet-body"></div><button type="button" class="m-sheet-close">${T.close}</button></div>`;
+  document.body.appendChild(sheet);
+  const sBody = sheet.querySelector('.m-sheet-body');
+  let sheetT = null;
+  function openSheet(build) {
+    clearTimeout(sheetT); dropGL();
+    sBody.innerHTML = ''; build(sBody); sBody.scrollTop = 0;
+    sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('open'));
+  }
+  function dropGL() { sBody.querySelectorAll('canvas').forEach(c => (c.getContext('webgl2') || c.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext()); }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.classList.remove('open');
+    sheetT = setTimeout(() => { dropGL(); sBody.innerHTML = ''; sheet.hidden = true; }, 260);
+  }
+  sheet.querySelector('.m-sheet-bg').addEventListener('click', closeSheet);
+  sheet.querySelector('.m-sheet-close').addEventListener('click', closeSheet);
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  // 卡片往下拉就收起來（內容捲到最上面時才接手，不影響卡片裡面的捲動）
+  const card = sheet.querySelector('.m-sheet-card');
+  let dragY = null, dragD = 0;
+  card.addEventListener('touchstart', e => { dragY = (sBody.scrollTop <= 0 || e.target.closest('.m-sheet-grip')) && !e.target.closest('.m3d-view') ? e.touches[0].clientY : null; dragD = 0; }, { passive: true });
+  card.addEventListener('touchmove', e => {
+    if (dragY == null) return;
+    dragD = Math.max(0, e.touches[0].clientY - dragY);
+    if (dragD > 0) { card.style.transition = 'none'; card.style.transform = `translateY(${dragD}px)`; }
+  }, { passive: true });
+  card.addEventListener('touchend', () => {
+    if (dragY == null) return;
+    card.style.transition = card.style.transform = ''; dragY = null;
+    if (dragD > 90) closeSheet();
+  });
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function cueSheet(it) {
+    const got = items.filter(i => i.got).length;
+    openSheet(b => {
+      b.append(el('p', 'k', `CUE ${String(got).padStart(2, '0')} / ${String(n).padStart(2, '0')}　${it.time}`), el('h3', '', it.title), el('p', 'd', it.desc));
+      const go = el('button', 'm-go', T.go); go.type = 'button';
+      go.addEventListener('click', () => { closeSheet(); jump(it.li); });
+      b.append(go, el('p', 'again', got === n ? T.all : T.more));
+    });
+  }
+  function workSheet(btn) {
+    const t = btn.querySelector('.pg-t'), sub = t.querySelector('small')?.textContent || '';
+    const name = [...t.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim();
+    const page = btn.getAttribute('data-page'), isMars = /mars/.test(page || '');
+    openSheet(b => {
+      const fig = el('figure', 'm-work' + (isMars ? ' m3d' : ''));
+      if (isMars) fig.insertAdjacentHTML('beforeend', `<div class="m3d-tabs" role="tablist">${['mars-shell', 'mars-lid', 'mars-guard'].map((k, i) => `<button type="button" role="tab" data-part="${k}" aria-selected="${!i}">${T.parts[i]}</button>`).join('')}</div>`);
+      const view = el('div', 'm-work-photo' + (isMars ? ' m3d-view' : ''));
+      const img = el('img', isMars ? 'm3d-fallback' : ''); img.src = btn.dataset.img; img.alt = '';
+      view.append(img); fig.append(view);
+      if (isMars) {
+        fig.append(el('p', 'm3d-hint', T.model));
+        view.addEventListener('click', () => load3d('model3d.js', fig, BASE), { once: true });
+      }
+      b.append(el('p', 'k', btn.querySelector('em')?.textContent || ''), el('h3', '', name), el('p', 'd', sub), fig);
+      if (page) { const a = el('a', 'm-go', T.open); a.href = page; b.append(a); }
+      else if (btn.dataset.target) {
+        const go = el('button', 'm-go', T.go); go.type = 'button';
+        go.addEventListener('click', () => { closeSheet(); const li = document.querySelector(btn.dataset.target); if (li) jump(li); });
+        b.append(go);
+      }
+    });
+  }
+  // 手機：照片那一塊左右滑，換成節目單裡的作品；上面的小標籤點了就拉出那件作品的卡片
+  const swipeTag = document.createElement('button');
+  swipeTag.type = 'button'; swipeTag.className = 'm-swipe';
+  st.appendChild(swipeTag);
+  let wIdx = -1;
+  function setWork(i) {
+    wIdx = i;
+    pgItems.forEach((b, k) => b.classList.toggle('on', k === i));
+    const btn = pgItems[i];
+    showPhoto(btn ? btn.dataset.img : base, btn ? '50% 45%' : '');
+    const dots = pgItems.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+    swipeTag.innerHTML = `<span></span><small></small><b>${dots}</b>`;
+    swipeTag.querySelector('span').textContent = btn ? [...btn.querySelector('.pg-t').childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : T.swipe;
+    swipeTag.querySelector('small').textContent = btn ? T.see : '';
+    swipeTag.classList.toggle('is-work', !!btn);
+  }
+  swipeTag.addEventListener('click', e => { e.stopPropagation(); if (wIdx >= 0) workSheet(pgItems[wIdx]); });
+  let sw = null;
+  st.addEventListener('touchstart', e => {
+    const b = st.getBoundingClientRect(), t = e.touches[0];
+    sw = mobile && t.clientY - b.top < PH() && !e.target.closest('.program, .props, .m-swipe') ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
+  st.addEventListener('touchend', e => {
+    if (!sw) return;
+    const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const m = pgItems.length;
+      setWork(dx < 0 ? (wIdx + 1) % m : (wIdx <= 0 ? m - 1 : wIdx - 1));
+      navigator.vibrate?.(8);
+    }
+  });
+  // 手機傾斜，追光燈跟著動（iPhone 等要權限的瀏覽器，第一次點畫面時會問一次）
+  let tiltOn = false, tiltAsked = false;
+  function onTilt(e) {
+    if (!mobile || e.gamma == null || touching || performance.now() - manualAt < 1500) return;
+    tiltOn = true;
+    const g = Math.max(-30, Math.min(30, e.gamma)), bt = Math.max(-25, Math.min(25, (e.beta || 45) - 45));
+    tx = W * 0.5 + g / 30 * W * 0.42; ty = PH() * 0.42 + bt / 25 * PH() * 0.3; lastMove = performance.now();
+  }
+  function askTilt() {
+    const D = window.DeviceOrientationEvent;
+    if (tiltAsked || !mobile || !D || typeof D.requestPermission !== 'function') return;
+    tiltAsked = true;
+    D.requestPermission().then(r => { if (r === 'granted') addEventListener('deviceorientation', onTilt); }).catch(() => {});
+  }
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') addEventListener('deviceorientation', onTilt);
+  else addEventListener('touchend', askTilt, { passive: true });   // 要權限的瀏覽器：第一次點畫面時順便問
+  setWork(-1);
   addEventListener('resize', layout);
-  layout(); sx = tx = W * (mobile ? 0.55 : 0.62); sy = ty = H * (mobile ? 0.25 : 0.45);
+  layout(); sx = tx = W * (mobile ? 0.55 : 0.62); sy = ty = mobile ? PH() * 0.42 : H * 0.45;
   // 舞台排完之後高度可能變了，網址有 #段落 的話再對準一次（中英切換時用得到）
   const reHash = () => { const t = location.hash && document.querySelector(location.hash); if (t) t.scrollIntoView({ behavior: 'auto' }); };
   reHash(); addEventListener('load', reHash, { once: true });

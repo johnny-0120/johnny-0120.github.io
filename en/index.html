@@ -16,7 +16,8 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/">
 <link rel="alternate" hreflang="en" href="https://johnny-0120.github.io/en/">
-<link rel="stylesheet" href="../style.css?v=42">
+<link rel="stylesheet" href="../style.css?v=47">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body>
 
@@ -55,10 +56,10 @@
       <li><button type="button" class="pg-item" data-img="../img/mars-rover.jpg" data-target="#x-mars" data-page="projects/mars.html"><img class="pg-thumb" src="../img/mars-rover.jpg" alt="" loading="lazy"><i>01</i><span class="pg-t">Mars landing rover<small>Our own ESP32 flight controller + camera landing</small></span><em>Hardware</em></button></li>
       <li><button type="button" class="pg-item" data-img="../img/quantum-award.jpg" data-target="#x-quantum" data-page="projects/quantum.html"><img class="pg-thumb" src="../img/quantum-award.jpg" alt="" loading="lazy"><i>02</i><span class="pg-t">Quantum Fit Check Clinic<small>Quantum competition Honorable Mention</small></span><em>Software</em></button></li>
       <li><button type="button" class="pg-item" data-img="../img/wordmemo-dark.jpg?v=3" data-target="#x-wordmemo" data-page="projects/wordmemo.html"><img class="pg-thumb" src="../img/wordmemo-dark.jpg?v=3" alt="" loading="lazy"><i>03</i><span class="pg-t">WordMemo<small>Live, being refined</small></span><em>Software</em></button></li>
-      <li><button type="button" class="pg-item" data-img="../img/radar-dark.jpg?v=3" data-target="#x-radar" data-page="projects/radar.html"><img class="pg-thumb" src="../img/radar-dark.jpg?v=3" alt="" loading="lazy"><i>04</i><span class="pg-t">CYCU Opportunity Radar<small>Sorts 16 campus sources every day</small></span><em>Software</em></button></li>
+      <li><button type="button" class="pg-item" data-img="../img/radar-dark.jpg?v=4" data-target="#x-radar" data-page="projects/radar.html"><img class="pg-thumb" src="../img/radar-dark.jpg?v=4" alt="" loading="lazy"><i>04</i><span class="pg-t">CYCU Opportunity Radar<small>Sorts 16 campus sources every day</small></span><em>Software</em></button></li>
       <li><button type="button" class="pg-item" data-img="../img/trc-xy.jpg" data-target="#x-trc" data-page="projects/trc.html"><img class="pg-thumb" src="../img/trc-xy.jpg" alt="" loading="lazy"><i>05</i><span class="pg-t">TRC XY balance module<small>Finalist: counterweight balancing for warehouse robots</small></span><em>Hardware</em></button></li>
       <li><button type="button" class="pg-item" data-img="../img/esp32-car.jpg" data-target="#x-esp32"><img class="pg-thumb" src="../img/esp32-car.jpg" alt="" loading="lazy"><i>06</i><span class="pg-t">ESP32 obstacle-avoiding car<small>Wireless control, ultrasonic avoidance</small></span><em>Hardware</em></button></li>
-      <li><button type="button" class="pg-item" data-img="../img/dance-group.jpg" data-target="#x-dance"><img class="pg-thumb" src="../img/dance-group.jpg" alt="" loading="lazy"><i>07</i><span class="pg-t">Dance club showcase<small>Lost the venue, found another, show went on</small></span><em>Stage</em></button></li>
+      <li><button type="button" class="pg-item" data-img="../img/dance-group.jpg" data-target="#x-dance"><img class="pg-thumb" src="../img/dance-group.jpg" alt="" loading="lazy"><i>07</i><span class="pg-t">Dance club showcase</span><em>Stage</em></button></li>
     </ol>
     <p class="pg-lede">I start from problems I run into myself, and turn ideas into things you can see and use</p>
     <p class="pg-cv"><a href="../resume/hsu-juan-wei-resume-en.pdf" target="_blank" rel="noopener">Download résumé (PDF) ↓</a></p>
@@ -79,7 +80,7 @@
     </article>
     <article>
       <h3>Dance</h3>
-      <p>Events and teaching officer of my high school dance club. I taught choreography and ran the annual showcase — when our venue fell through, I found a new one and the show went ahead.</p>
+      <p>Events and teaching officer of my high school dance club. I taught choreography and ran the annual showcase.</p>
     </article>
     <article>
       <h3>On stage</h3>
@@ -132,12 +133,20 @@
     </details></li>
 
     <li id="x-tdtu" data-shape="plane" data-short="TDTU exchange" data-c="stage"><details><summary>
-      <div class="meta"><time>2026.11</time><span class="st st-now">Ongoing</span></div>
-      <span class="thumb none"></span>
-      <div><h3>International exchange, Ton Duc Thang University (Vietnam)</h3><p>Selected for my program's overseas visit to Ho Chi Minh City.</p></div></summary>
+      <div class="meta"><time>2026.11</time><span class="st st-done">Done</span></div>
+      <img class="thumb" src="../img/tdtu-ilove.jpg" alt="" loading="lazy">
+      <div><h3>International exchange, Ton Duc Thang University (Vietnam)</h3><p>Five days in Ho Chi Minh City: lab visits, a PID discussion in English, and a friendly football match.</p></div></summary>
       <div class="more">
-        <p>I applied with my image-recognition project and video editing work, and was selected for the program's overseas visit.</p>
-        <p>I'll cut the trip into a video for my YouTube portfolio.</p>
+        <p class="work-links"><a class="deep-link" href="projects/tdtu.html">Trip notes and reflections →</a></p>
+        <p>I applied with my image recognition project and video editing experience and was selected for my program's overseas visit, in Ho Chi Minh City from November 23 to 27.</p>
+        <p>What I remember most at TDTU is the drone lab. I had also built a drone for the Mars competition, so I talked with them a lot and we exchanged contacts to work together later. In the afternoon academic exchange, our group worked on PID and discussed it with their students entirely in English.</p>
+        <p>My takeaway: the discussion did not go that well, because some of us did not know what the topic was about at first. Next time, if the topic is shared in advance, we will know what to prepare.</p>
+        <div class="more-photos">
+          <img src="../img/tdtu-ilove.jpg" alt="Group photo at the I love TDTU sign" loading="lazy">
+          <img src="../img/tdtu-drone.jpg" alt="TDTU drone lab" loading="lazy">
+          <img src="../img/tdtu-workshop.jpg" alt="TDTU and CYCU academic exchange workshop" loading="lazy">
+          <img src="../img/vn-boat-selfie.jpg" alt="Selfie on a Mekong boat" loading="lazy">
+        </div>
       </div>
     </details></li>
 
@@ -202,7 +211,7 @@
 
     <li id="x-radar" data-shape="radar" data-short="Opportunity Radar" data-c="build"><details><summary>
       <div class="meta"><time>2026.10</time><span class="st st-now">Ongoing</span></div>
-      <img class="thumb" src="../img/radar.jpg?v=3" data-dark="../img/radar-dark.jpg?v=3" alt="" loading="lazy">
+      <img class="thumb" src="../img/radar.jpg?v=4" data-dark="../img/radar-dark.jpg?v=4" alt="" loading="lazy">
       <div><h3>CYCU Opportunity Radar</h3><p>Collects notices from 16 public school sources every day into a searchable site. Live, still being refined and not promoted yet.</p></div></summary>
       <div class="more">
         <p class="work-links"><a class="deep-link" href="projects/radar.html">Full story →</a></p>
@@ -210,7 +219,7 @@
         <p>I use it myself: it's where I found both the Vietnam exchange and the career exploration competition.</p>
         <p>Built with TypeScript, React, Cloudflare D1 and Google sign-in, and installable as a phone app (PWA) with push notifications. In late October I moved the whole thing to Cloudflare, along with 5,000+ records.</p>
         <p class="work-links"><a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener">Open the site ↗</a></p>
-        <div class="more-photos"><img src="../img/radar.jpg?v=3" data-dark="../img/radar-dark.jpg?v=3" alt="CYCU Opportunity Radar home page" loading="lazy"><img src="../img/radar-calendar.jpg" alt="Deadline calendar" loading="lazy"><img src="../img/radar-ai.jpg" alt="Ask AI" loading="lazy"><img src="../img/radar-mobile.jpg" alt="Home page on a phone" loading="lazy"></div>
+        <div class="more-photos"><img src="../img/radar.jpg?v=4" data-dark="../img/radar-dark.jpg?v=4" alt="CYCU Opportunity Radar home page" loading="lazy"><img src="../img/radar-explore.jpg?v=4" alt="Explore opportunities" loading="lazy"><img src="../img/radar-calendar.jpg?v=4" alt="Deadline calendar" loading="lazy"><img src="../img/radar-ai.jpg?v=4" alt="Ask AI" loading="lazy"><img src="../img/radar-mobile.jpg?v=4" alt="Home page on a phone" loading="lazy"></div>
       </div>
     </details></li>
 
@@ -356,10 +365,10 @@
     <li id="x-dance" data-shape="note" data-short="Dance club" data-c="stage"><details><summary>
       <div class="meta"><time>High school</time><span class="st st-done">Done</span></div>
       <img class="thumb" src="../img/dance-solo.jpg" alt="" loading="lazy">
-      <div><h3>Dance club　Events and teaching officer</h3><p>Taught dance, ran the showcase, booked venues.</p></div></summary>
+      <div><h3>Dance club　Events and teaching officer</h3><p>Taught dance, ran the showcase.</p></div></summary>
       <div class="more">
         <p>In grade 11 I practiced six days a week, with only Sundays off, while also teaching.</p>
-        <p>For the showcase I handled the proposal, lighting and sound, and the venue layout. The venue we'd booked was suddenly given to another group and the show nearly fell through. I went from office to office, found a new venue on short notice, and the show went on.</p>
+        <p>For the showcase I handled the proposal, lighting and sound, and the venue layout.</p>
         <div class="more-photos">
           <img src="../img/dance-solo.jpg" alt="Solo on stage" loading="lazy">
           <img src="../img/dance-group.jpg" alt="Group number" loading="lazy">
@@ -410,7 +419,7 @@
       </div>
     </article>
     <article class="work">
-      <a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener"><img src="../img/radar.jpg?v=3" data-dark="../img/radar-dark.jpg?v=3" alt="CYCU Opportunity Radar home page" loading="lazy"></a>
+      <a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener"><img src="../img/radar.jpg?v=4" data-dark="../img/radar-dark.jpg?v=4" alt="CYCU Opportunity Radar home page" loading="lazy"></a>
       <div>
         <h3>CYCU Opportunity Radar</h3>
         <p><b>Why: </b>Competition, internship and scholarship notices were spread across a dozen school websites.</p>
@@ -479,6 +488,19 @@
   </div>
 </section>
 
+<!-- STORY：火星車外艙 3D 捲動 -->
+<section class="story" id="story" aria-label="Mars landing rover shell: from model to competition">
+  <div class="story-pin">
+    <div class="story-view"><img class="story-photo" src="../img/mars-rover.jpg" alt="The finished Mars landing rover" loading="lazy"></div>
+    <ol class="story-steps">
+      <li class="on"><h3>I modelled the shell myself</h3><p>23.5 cm long, 18.3 cm wide, 11.8 cm tall, printed in one piece.</p></li>
+      <li><h3>Cut it open</h3><p>The inside stays hollow, with a side door for the rover to drive out.</p></li>
+      <li><h3>Parts made separately</h3><p>The lid and propeller guards were modelled and printed separately to cut down on print supports.</p></li>
+      <li><h3>Competition day</h3><p>My own quadcopter flight controller on an ESP32, plus a camera that reads markers on the ground. A motor burned out the night before the competition, so I switched to two-axis steering and we finished the run.</p><a class="story-more" href="projects/mars.html">Full story →</a></li>
+    </ol>
+  </div>
+</section>
+
 <!-- STAGE -->
 <section class="stage" id="stage">
   <div class="stage-inner">
@@ -543,11 +565,13 @@
   <p class="sec-note">Click a photo to enlarge.</p>
   <div class="masonry">
     <button class="ph"><img src="../img/quantum-award-team.jpg" alt="Team photo receiving the award at the quantum competition final" loading="lazy"></button>
+    <button class="ph"><img src="../img/vn-bookstreet.jpg" alt="Book Street, Ho Chi Minh City" loading="lazy"></button>
     <button class="ph"><img src="../img/g-jump.jpg" alt="Mid-air on stage" loading="lazy"></button>
     <button class="ph"><img src="../img/mars-crew.jpg" alt="Our Mission Mars team" loading="lazy"></button>
     <button class="ph"><img src="../img/g-portrait.jpg" alt="Dance club jacket" loading="lazy"></button>
     <button class="ph"><img src="../img/g-portrait2.jpg" alt="Dance club jacket" loading="lazy"></button>
     <button class="ph"><img src="../img/g-club.jpg" alt="Dance club showcase group photo" loading="lazy"></button>
+    <button class="ph"><img src="../img/vn-boat-selfie.jpg" alt="Selfie on a Mekong boat" loading="lazy"></button>
     <button class="ph"><img src="../img/g-surf1.jpg" alt="Surfing" loading="lazy"></button>
     <button class="ph"><img src="../img/g-surf2.jpg" alt="Surfing" loading="lazy"></button>
     <button class="ph"><img src="../img/g-friend.jpg" alt="With a friend on campus" loading="lazy"></button>
@@ -578,6 +602,6 @@
   <img alt="">
 </div>
 
-<script src="../main.js?v=32"></script>
+<script src="../main.js?v=39"></script>
 </body>
 </html>

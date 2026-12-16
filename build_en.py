@@ -41,7 +41,7 @@ pages = [('index.html', 'en/index.html', 1)] + [(f'projects/{p.name}', f'en/proj
 for src, dst, depth in pages:
     CUR = pathlib.Path(src).name
     html = convert((here / src).read_text(encoding='utf-8'), depth)
-    (here / dst).write_text(html, encoding='utf-8')
+    (here / dst).write_text(html, encoding='utf-8', newline='\n')
 
 if missing:
     print('還沒翻譯：'); [print(' -', t) for t in sorted(missing)]

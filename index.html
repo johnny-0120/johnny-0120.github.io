@@ -16,7 +16,8 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/">
 <link rel="alternate" hreflang="en" href="https://johnny-0120.github.io/en/">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=47">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body>
 
@@ -55,10 +56,10 @@
       <li><button type="button" class="pg-item" data-img="img/mars-rover.jpg" data-target="#x-mars" data-page="projects/mars.html"><img class="pg-thumb" src="img/mars-rover.jpg" alt="" loading="lazy"><i>01</i><span class="pg-t">火星車降落機<small>ESP32 自寫飛控＋相機找降落點</small></span><em>硬體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/quantum-award.jpg" data-target="#x-quantum" data-page="projects/quantum.html"><img class="pg-thumb" src="img/quantum-award.jpg" alt="" loading="lazy"><i>02</i><span class="pg-t">量子健檢門診<small>量子競賽決賽佳作</small></span><em>軟體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/wordmemo-dark.jpg?v=3" data-target="#x-wordmemo" data-page="projects/wordmemo.html"><img class="pg-thumb" src="img/wordmemo-dark.jpg?v=3" alt="" loading="lazy"><i>03</i><span class="pg-t">WordMemo 單字記憶<small>已上線，精修中</small></span><em>軟體</em></button></li>
-      <li><button type="button" class="pg-item" data-img="img/radar-dark.jpg?v=3" data-target="#x-radar" data-page="projects/radar.html"><img class="pg-thumb" src="img/radar-dark.jpg?v=3" alt="" loading="lazy"><i>04</i><span class="pg-t">中原機會雷達<small>每天整理 16 個公告來源</small></span><em>軟體</em></button></li>
+      <li><button type="button" class="pg-item" data-img="img/radar-dark.jpg?v=4" data-target="#x-radar" data-page="projects/radar.html"><img class="pg-thumb" src="img/radar-dark.jpg?v=4" alt="" loading="lazy"><i>04</i><span class="pg-t">中原機會雷達<small>每天整理 16 個公告來源</small></span><em>軟體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/trc-xy.jpg" data-target="#x-trc" data-page="projects/trc.html"><img class="pg-thumb" src="img/trc-xy.jpg" alt="" loading="lazy"><i>05</i><span class="pg-t">TRC XY 平衡模塊<small>已入圍，物流車的配重平衡</small></span><em>硬體</em></button></li>
       <li><button type="button" class="pg-item" data-img="img/esp32-car.jpg" data-target="#x-esp32"><img class="pg-thumb" src="img/esp32-car.jpg" alt="" loading="lazy"><i>06</i><span class="pg-t">ESP32 避障小車<small>無線遙控、超音波避障</small></span><em>硬體</em></button></li>
-      <li><button type="button" class="pg-item" data-img="img/dance-group.jpg" data-target="#x-dance"><img class="pg-thumb" src="img/dance-group.jpg" alt="" loading="lazy"><i>07</i><span class="pg-t">熱舞社成果發表會<small>場地跳票後另找場地辦完</small></span><em>舞台</em></button></li>
+      <li><button type="button" class="pg-item" data-img="img/dance-group.jpg" data-target="#x-dance"><img class="pg-thumb" src="img/dance-group.jpg" alt="" loading="lazy"><i>07</i><span class="pg-t">熱舞社成果發表會</span><em>舞台</em></button></li>
     </ol>
     <p class="pg-lede">習慣從自己卡住的問題出發，把想法做成看得見的東西</p>
     <p class="pg-cv"><a href="resume/hsu-juan-wei-resume-zh.pdf" target="_blank" rel="noopener">下載履歷 PDF ↓</a></p>
@@ -79,7 +80,7 @@
     </article>
     <article>
       <h3>跳舞</h3>
-      <p>高中熱舞社的活動兼教學幹部。教舞、辦成果發表會，原定場地不能用的時候，是我去找新場地，演出才辦得成。</p>
+      <p>高中熱舞社的活動兼教學幹部。教舞、辦成果發表會。</p>
     </article>
     <article>
       <h3>上台</h3>
@@ -132,12 +133,20 @@
     </details></li>
 
     <li id="x-tdtu" data-shape="plane" data-short="TDTU 交流" data-c="stage"><details><summary>
-      <div class="meta"><time>2026.11</time><span class="st st-now">進行中</span></div>
-      <span class="thumb none"></span>
-      <div><h3>越南孫德勝大學（TDTU）國際交流</h3><p>錄取電資學士班的海外參訪，到胡志明市交流。</p></div></summary>
+      <div class="meta"><time>2026.11</time><span class="st st-done">完成</span></div>
+      <img class="thumb" src="img/tdtu-ilove.jpg" alt="" loading="lazy">
+      <div><h3>越南孫德勝大學（TDTU）國際交流</h3><p>五天在胡志明市：參觀實驗室、用英文做 PID 學術討論、踢足球友誼賽。</p></div></summary>
       <div class="more">
-        <p>用我做過的影像辨識專案和剪片經驗申請，錄取電資學士班的海外參訪。</p>
-        <p>回國後會把交流過程剪成影片，放在 YouTube 作品集。</p>
+        <p class="work-links"><a class="deep-link" href="projects/tdtu.html">交流紀錄和心得 →</a></p>
+        <p>用我做過的影像辨識專案和剪片經驗申請，錄取電資學士班的海外參訪，11 月 23 到 27 日在胡志明市。</p>
+        <p>在 TDTU 最有印象的是無人機實驗室。因為我在火星競賽也做過無人機，就跟他們討論了很多，也留了聯絡方式，之後想合作。下午的學術交流，我們這組負責 PID，全程用英文和他們的學生討論。</p>
+        <p>心得：這次討論成效沒有非常好，因為有些人一開始不知道題目在做什麼。下次交流如果題目可以先給，就知道要準備什麼。</p>
+        <div class="more-photos">
+          <img src="img/tdtu-ilove.jpg" alt="I love TDTU 合照" loading="lazy">
+          <img src="img/tdtu-drone.jpg" alt="TDTU 無人機實驗室" loading="lazy">
+          <img src="img/tdtu-workshop.jpg" alt="TDTU 與中原學術交流研討會" loading="lazy">
+          <img src="img/vn-boat-selfie.jpg" alt="湄公河船上自拍" loading="lazy">
+        </div>
       </div>
     </details></li>
 
@@ -202,7 +211,7 @@
 
     <li id="x-radar" data-shape="radar" data-short="機會雷達" data-c="build"><details><summary>
       <div class="meta"><time>2026.10</time><span class="st st-now">進行中</span></div>
-      <img class="thumb" src="img/radar.jpg?v=3" data-dark="img/radar-dark.jpg?v=3" alt="" loading="lazy">
+      <img class="thumb" src="img/radar.jpg?v=4" data-dark="img/radar-dark.jpg?v=4" alt="" loading="lazy">
       <div><h3>中原機會雷達</h3><p>每天自動抓學校 16 個公開來源的公告，整理成可以搜尋的網站。已經上線，還在精修、還沒推廣。</p></div></summary>
       <div class="more">
         <p class="work-links"><a class="deep-link" href="projects/radar.html">深入介紹 →</a></p>
@@ -210,7 +219,7 @@
         <p>我自己也在用：越南交流和職涯探索競賽，都是從這裡看到的。</p>
         <p>技術上用 TypeScript、React、Cloudflare D1、Google 登入，可以裝成手機 App（PWA）收推播。10 月底整個搬到 Cloudflare，五千多筆資料一起搬過去。</p>
         <p class="work-links"><a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener">打開網站 ↗</a></p>
-        <div class="more-photos"><img src="img/radar.jpg?v=3" data-dark="img/radar-dark.jpg?v=3" alt="中原機會雷達首頁" loading="lazy"><img src="img/radar-calendar.jpg" alt="截止時間表" loading="lazy"><img src="img/radar-ai.jpg" alt="問問 AI" loading="lazy"><img src="img/radar-mobile.jpg" alt="手機版首頁" loading="lazy"></div>
+        <div class="more-photos"><img src="img/radar.jpg?v=4" data-dark="img/radar-dark.jpg?v=4" alt="中原機會雷達首頁" loading="lazy"><img src="img/radar-explore.jpg?v=4" alt="探索機會" loading="lazy"><img src="img/radar-calendar.jpg?v=4" alt="截止時間表" loading="lazy"><img src="img/radar-ai.jpg?v=4" alt="問問 AI" loading="lazy"><img src="img/radar-mobile.jpg?v=4" alt="手機版首頁" loading="lazy"></div>
       </div>
     </details></li>
 
@@ -356,10 +365,10 @@
     <li id="x-dance" data-shape="note" data-short="熱舞社幹部" data-c="stage"><details><summary>
       <div class="meta"><time>高中</time><span class="st st-done">完成</span></div>
       <img class="thumb" src="img/dance-solo.jpg" alt="" loading="lazy">
-      <div><h3>熱舞社　活動兼教學幹部</h3><p>教舞、辦成果發表會、借場地。</p></div></summary>
+      <div><h3>熱舞社　活動兼教學幹部</h3><p>教舞、辦成果發表會。</p></div></summary>
       <div class="more">
         <p>高二那年每週練舞六天，只有週日休息，同時還要負責教舞。</p>
-        <p>辦成果發表會時，企劃書、燈光音響、場地動線都由我統籌。原本談好的場地臨時被借給別的單位，演出差點開天窗；我到處找單位協調，最後在很短時間內借到新場地，成發照常辦完。</p>
+        <p>辦成果發表會時，企劃書、燈光音響、場地動線都由我統籌。</p>
         <div class="more-photos">
           <img src="img/dance-solo.jpg" alt="舞台上的 solo" loading="lazy">
           <img src="img/dance-group.jpg" alt="團體舞" loading="lazy">
@@ -410,7 +419,7 @@
       </div>
     </article>
     <article class="work">
-      <a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener"><img src="img/radar.jpg?v=3" data-dark="img/radar-dark.jpg?v=3" alt="中原機會雷達首頁" loading="lazy"></a>
+      <a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener"><img src="img/radar.jpg?v=4" data-dark="img/radar-dark.jpg?v=4" alt="中原機會雷達首頁" loading="lazy"></a>
       <div>
         <h3>中原機會雷達</h3>
         <p><b>為什麼：</b>競賽、實習、獎學金的公告分散在學校十幾個網站。</p>
@@ -479,6 +488,19 @@
   </div>
 </section>
 
+<!-- STORY：火星車外艙 3D 捲動 -->
+<section class="story" id="story" aria-label="火星車外艙：從模型到上場">
+  <div class="story-pin">
+    <div class="story-view"><img class="story-photo" src="img/mars-rover.jpg" alt="完成的火星車降落機" loading="lazy"></div>
+    <ol class="story-steps">
+      <li class="on"><h3>外艙是我自己建模的</h3><p>長 23.5、寬 18.3、高 11.8 公分，整個 3D 列印出來。</p></li>
+      <li><h3>剖開來看</h3><p>內部保持中空，側邊留了讓車體出艙的門。</p></li>
+      <li><h3>零件分開做</h3><p>上蓋和螺旋槳護架另外建模、分開列印，降低列印需要的支撐。</p></li>
+      <li><h3>上場</h3><p>ESP32 自寫四軸飛控，加上看地面標記的相機。比賽前一晚燒壞馬達，改成雙軸轉向，最後完賽。</p><a class="story-more" href="projects/mars.html">深入介紹 →</a></li>
+    </ol>
+  </div>
+</section>
+
 <!-- STAGE -->
 <section class="stage" id="stage">
   <div class="stage-inner">
@@ -543,11 +565,13 @@
   <p class="sec-note">點照片可以放大。</p>
   <div class="masonry">
     <button class="ph"><img src="img/quantum-award-team.jpg" alt="量子競賽決賽領獎合照" loading="lazy"></button>
+    <button class="ph"><img src="img/vn-bookstreet.jpg" alt="胡志明市書街" loading="lazy"></button>
     <button class="ph"><img src="img/g-jump.jpg" alt="舞台上躍起" loading="lazy"></button>
     <button class="ph"><img src="img/mars-crew.jpg" alt="火星任務競賽團隊合照" loading="lazy"></button>
     <button class="ph"><img src="img/g-portrait.jpg" alt="熱舞社紅黑外套" loading="lazy"></button>
     <button class="ph"><img src="img/g-portrait2.jpg" alt="熱舞社紅黑外套" loading="lazy"></button>
     <button class="ph"><img src="img/g-club.jpg" alt="熱舞社成發全體大合照" loading="lazy"></button>
+    <button class="ph"><img src="img/vn-boat-selfie.jpg" alt="湄公河船上自拍" loading="lazy"></button>
     <button class="ph"><img src="img/g-surf1.jpg" alt="衝浪" loading="lazy"></button>
     <button class="ph"><img src="img/g-surf2.jpg" alt="衝浪" loading="lazy"></button>
     <button class="ph"><img src="img/g-friend.jpg" alt="和朋友在校園" loading="lazy"></button>
@@ -578,6 +602,6 @@
   <img alt="">
 </div>
 
-<script src="main.js?v=32"></script>
+<script src="main.js?v=39"></script>
 </body>
 </html>
