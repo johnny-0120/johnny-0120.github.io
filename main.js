@@ -97,15 +97,43 @@ btns.forEach(b => b.addEventListener('click', () => {
   });
 }));
 
-// 相簿放大
+// 相簿放大：同一組照片可以左右切換（手機左右滑、往下滑關閉；電腦用方向鍵）
 const lb = document.querySelector('.lightbox');
 const lbImg = lb.querySelector('img');
-const openLb = i => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; };
+const lbN = document.createElement('span'); lbN.className = 'lb-n'; lb.appendChild(lbN);
+let lbSet = [], lbI = 0;
+const lbShow = (i, dir = 0) => {
+  lbI = (i + lbSet.length) % lbSet.length; const im = lbSet[lbI];
+  lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+  lbN.textContent = lbSet.length > 1 ? `${lbI + 1} / ${lbSet.length}` : '';
+  lbImg.style.transition = 'none'; lbImg.style.transform = dir ? `translateX(${dir * 40}px)` : ''; lbImg.style.opacity = dir ? '0' : '';
+  requestAnimationFrame(() => { lbImg.style.transition = ''; lbImg.style.transform = ''; lbImg.style.opacity = ''; });
+};
+const openLb = i => { const box = i.closest('.masonry, .more-photos'); lbSet = box ? [...box.querySelectorAll('img')] : [i]; lb.hidden = false; lbShow(lbSet.indexOf(i)); };
 document.querySelectorAll('.ph').forEach(p => p.addEventListener('click', () => openLb(p.querySelector('img'))));
 document.querySelectorAll('.more-photos img').forEach(i => i.addEventListener('click', () => openLb(i)));
-const close = () => { lb.hidden = true; lbImg.src = ''; };
-lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+const close = () => { lb.hidden = true; lbImg.src = ''; lbImg.style.transform = ''; lb.style.background = ''; };
+let lbT = null, lbMoved = false;
+lb.addEventListener('click', e => { if (lbMoved) { lbMoved = false; return; } if (e.target !== lbImg || lbSet.length < 2) { if (e.target !== lbImg) close(); return; } lbShow(lbI + (e.offsetX > lbImg.clientWidth / 2 ? 1 : -1), e.offsetX > lbImg.clientWidth / 2 ? 1 : -1); });
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowRight' && lbSet.length > 1) lbShow(lbI + 1, 1);
+  if (e.key === 'ArrowLeft' && lbSet.length > 1) lbShow(lbI - 1, -1);
+});
+lb.addEventListener('touchstart', e => { const t = e.touches[0]; lbT = { x: t.clientX, y: t.clientY, dx: 0, dy: 0 }; lbImg.style.transition = 'none'; }, { passive: true });
+lb.addEventListener('touchmove', e => {
+  if (!lbT) return; const t = e.touches[0]; lbT.dx = t.clientX - lbT.x; lbT.dy = t.clientY - lbT.y;
+  if (Math.abs(lbT.dx) > Math.abs(lbT.dy)) lbImg.style.transform = `translateX(${lbT.dx}px)`;
+  else if (lbT.dy > 0) { lbImg.style.transform = `translateY(${lbT.dy}px) scale(${1 - Math.min(lbT.dy, 300) / 1200})`; lb.style.background = `rgba(16,26,44,${0.94 - Math.min(lbT.dy, 300) / 500})`; }
+}, { passive: true });
+lb.addEventListener('touchend', () => {
+  if (!lbT) return; const { dx, dy } = lbT; lbT = null; lbImg.style.transition = '';
+  lbMoved = Math.abs(dx) > 10 || Math.abs(dy) > 10;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && lbSet.length > 1) { navigator.vibrate?.(8); lbShow(lbI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+  else if (dy > 110 && dy > Math.abs(dx)) close();
+  else { lbImg.style.transform = ''; lb.style.background = ''; }
+});
 
 // 捲動時標示目前在哪一段
 const links = [...document.querySelectorAll('.bar-nav a')];
@@ -604,4 +632,71 @@ if (fine && !calm) {
   const reHash = () => { const t = location.hash && document.querySelector(location.hash); if (t) t.scrollIntoView({ behavior: 'auto' }); };
   reHash(); addEventListener('load', reHash, { once: true });
   requestAnimationFrame(frame);
+})();
+
+// 手機作品區：橫滑的卡片牌堆。中間那張放大、旁邊的往後轉；點一下卡片翻面看細節
+(() => {
+  const list = document.querySelector('.works .work-list');
+  if (!list || innerWidth >= 900) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = EN ? { hint: 'Swipe for more · tap a card to flip it', flip: 'Tap to flip', back: 'Tap the card to flip back' }
+               : { hint: '左右滑換作品，點卡片翻面看細節', flip: '點一下翻面', back: '點卡片空白處翻回正面' };
+  const cards = [...list.querySelectorAll(':scope > .work')];
+  cards.forEach(c => {
+    const img = c.querySelector('img'), body = c.querySelector(':scope > div');
+    const a = img?.parentElement.tagName === 'A' ? img.parentElement : null;
+    const flip = document.createElement('div'); flip.className = 'm-flip';
+    const front = document.createElement('div'); front.className = 'm-front';
+    const back = document.createElement('div'); back.className = 'm-back';
+    if (img) front.appendChild(img);
+    const cap = document.createElement('div'); cap.className = 'm-cap';
+    const why = body.querySelector('p');
+    cap.innerHTML = `<h3></h3><p></p><span class="m-flip-hint">${L.flip}</span>`;
+    cap.querySelector('h3').textContent = body.querySelector('h3')?.textContent || '';
+    cap.querySelector('p').textContent = (why?.textContent || '').replace(/^[^：:]{1,8}[：:]\s*/, '');
+    front.appendChild(cap);
+    back.appendChild(body);
+    const tip = document.createElement('p'); tip.className = 'm-back-tip'; tip.textContent = L.back; back.appendChild(tip);
+    if (a) a.remove();
+    flip.append(front, back); c.appendChild(flip);
+  });
+  list.classList.add('m-deck');
+  const bar = document.createElement('div'); bar.className = 'm-deck-bar';
+  bar.innerHTML = `<span class="m-deck-n"></span><span class="m-deck-track"><i></i></span><span class="m-deck-hint">${L.hint}</span>`;
+  list.after(bar);
+  const nEl = bar.querySelector('.m-deck-n'), fill = bar.querySelector('.m-deck-track i');
+  let cur = -1, touched = false, raf = 0;
+  const update = () => {
+    raf = 0;
+    const mid = list.scrollLeft + list.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    cards.forEach((c, i) => {
+      const cc = c.offsetLeft + c.offsetWidth / 2, d = (cc - mid) / c.offsetWidth;
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+      const k = Math.max(-1.2, Math.min(1.2, d));
+      c.style.transform = calm ? '' : `perspective(900px) rotateY(${-k * 12}deg) scale(${1 - Math.min(Math.abs(k), 1) * 0.06})`;
+      c.style.opacity = 1 - Math.min(Math.abs(k), 1) * 0.35;
+    });
+    if (best !== cur) {
+      if (cur >= 0 && touched) navigator.vibrate?.(6);
+      cards[cur]?.classList.remove('flipped');
+      cur = best; nEl.textContent = `${cur + 1} / ${cards.length}`;
+      fill.style.width = ((cur + 1) / cards.length * 100) + '%';
+    }
+  };
+  list.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  list.addEventListener('touchstart', () => { touched = true; }, { passive: true, once: true });
+  cards.forEach((c, i) => c.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    if (i !== cur) { list.scrollTo({ left: c.offsetLeft - (list.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); return; }
+    c.classList.toggle('flipped'); navigator.vibrate?.(10);
+    if (c.classList.contains('flipped')) c.querySelector('.m-back').scrollTop = 0;
+  }));
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); });
+  update();
+  // 第一次滑到作品區時，牌堆輕輕往左推一下，提示可以橫滑
+  if (!calm) new IntersectionObserver((es, io) => es.forEach(e => {
+    if (!e.isIntersecting) return; io.disconnect();
+    setTimeout(() => { if (list.scrollLeft < 4) { list.scrollTo({ left: 70, behavior: 'smooth' }); setTimeout(() => list.scrollTo({ left: 0, behavior: 'smooth' }), 450); } }, 300);
+  }), { threshold: 0.5 }).observe(list);
 })();
