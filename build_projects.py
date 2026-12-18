@@ -57,6 +57,12 @@ PROJECTS = [
         '10 月底把整個網站搬到 Cloudflare，5,228 筆資料搬完後兩邊的筆數和雜湊都核對過。',
       ]),
     ],
+    'og': 'img/radar-awaken-force-silver.jpg',
+    'award': {'photo': 'img/radar-awaken-force-silver.jpg', 'w': 1012, 'h': 1800, 'alt': '我在頒獎台上舉起原力覺醒創意構想類銀獎看板',
+              'meta': '2026 年 12 月 16 日・機會獵人', 'title': '原力覺醒創意構想類銀獎', 'sub': '參賽心得',
+              'paras': ['開學時我常為了找比賽和講座，在好幾個校內網站之間來回找。我做了中原機會雷達，先讓自己用，再開放給其他同學。報名原力覺醒時，我想知道這個已經能操作的網站，別人用起來會不會也覺得有幫助。',
+                        '當天我看著海報，依評審的反應調整講法。有位評審掃了 QR Code，親自試用「問問 AI」，後來還回來問更多細節。現場也有人建議把工具延伸給老師用。下次展演，我想更早把平板交給對方，讓他用自己的需求問一次，再聽他卡在哪裡。',
+                        '佳作和銅獎頒完時，我以為自己沒機會了。聽到「機會獵人」拿到銀獎，走上台把看板舉起來，覺得自己的努力終於有了成果。接下來做作品，我還是想從自己真的遇過的問題出發，再找人試用。']},
     'photos': [('img/radar.jpg?v=4', '中原機會雷達首頁'), ('img/radar-explore.jpg?v=4', '探索機會'), ('img/radar-calendar.jpg?v=4', '截止時間表'), ('img/radar-ai.jpg?v=4', '問問 AI'), ('img/radar-mobile.jpg?v=4', '手機版首頁')],
   },
   {
@@ -160,6 +166,20 @@ def page(p):
     </figure>
   </section>
 ''' if p.get('model3d') else ''
+    aw = p.get('award')
+    if aw:
+        cover = ('<section class="pj-award" id="competition" aria-labelledby="competition-title">\n'
+                 '    <figure class="pj-cover pj-award-photo">\n'
+                 f'      <img src="../{e(aw["photo"])}" width="{aw["w"]}" height="{aw["h"]}" alt="{e(aw["alt"])}" fetchpriority="high">\n'
+                 '    </figure>\n'
+                 '    <div class="pj-award-copy">\n'
+                 f'      <p class="pj-award-meta">{e(aw["meta"])}</p>\n'
+                 f'      <h2 id="competition-title">{e(aw["title"])}</h2>\n'
+                 f'      <h3>{e(aw["sub"])}</h3>\n'
+                 + ''.join(f'      <p>{e(x)}</p>\n' for x in aw['paras'])
+                 + '    </div>\n  </section>')
+    else:
+        cover = f'<figure class="pj-cover"><img src="../{e(p["cover"])}"{dark} alt="{e(p["title"])}"></figure>'
     return f'''<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -169,11 +189,11 @@ def page(p):
 <meta name="description" content="{e(p["lede"])}">
 <meta property="og:title" content="{e(p["title"])}｜徐專洧">
 <meta property="og:description" content="{e(p["lede"])}">
-<meta property="og:image" content="https://johnny-0120.github.io/img/share-zh.jpg">
+<meta property="og:image" content="https://johnny-0120.github.io/{p.get("og", "img/share-zh.jpg")}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=48">{imap}
+<link rel="stylesheet" href="../style.css?v=49">{imap}
 </head>
 <body class="pj">
 <header class="bar">
@@ -193,7 +213,7 @@ def page(p):
   <p class="pj-kind">{e(p["kind"])}</p>
   <h1 class="pj-title">{e(p["title"])}</h1>
   <p class="pj-lede">{e(p["lede"])}</p>
-  <figure class="pj-cover"><img src="../{e(p["cover"])}"{dark} alt="{e(p["title"])}"></figure>
+  {cover}
   <dl class="pj-meta">{meta}</dl>
   {f'<p class="work-links pj-links">{links}</p>' if links else ''}
   {secs}{m3d}
