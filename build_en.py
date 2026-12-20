@@ -28,6 +28,7 @@ def convert(src, depth):
     out = out.replace('img/quantum-poster.jpg', 'img/quantum-poster-en.jpg')
     out = out.replace('hsu-juan-wei-resume-zh.pdf', 'hsu-juan-wei-resume-en.pdf').replace('img/share-zh.jpg', 'img/share-en.jpg')
     out = out.replace('content="https://johnny-0120.github.io/"', 'content="https://johnny-0120.github.io/en/"')
+    out = out.replace('<link rel="canonical" href="https://johnny-0120.github.io/', '<link rel="canonical" href="https://johnny-0120.github.io/en/')
     # 檔案（圖片、字型、樣式、程式、履歷）多加一層 ../；頁面之間的連結不動，才會連到英文版的頁面
     out = re.sub(r'(href|src|data-img|data-dark)="((?:\.\./)*)(img/|fonts/|resume/|style\.css|main\.js)', r'\1="../\2\3', out)
     # 中英切換鈕：英文版指回中文版同一頁
@@ -42,6 +43,11 @@ for src, dst, depth in pages:
     CUR = pathlib.Path(src).name
     html = convert((here / src).read_text(encoding='utf-8'), depth)
     (here / dst).write_text(html, encoding='utf-8', newline='\n')
+
+# 網站地圖：中英文每一頁都列進去
+SITE = 'https://johnny-0120.github.io/'
+urls = [SITE + f.replace('index.html', '') for s, d, _ in pages for f in (s, d)]
+(here / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8', newline='\n')
 
 if missing:
     print('還沒翻譯：'); [print(' -', t) for t in sorted(missing)]

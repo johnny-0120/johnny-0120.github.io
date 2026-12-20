@@ -190,6 +190,9 @@ def page(p):
 <meta property="og:title" content="{e(p["title"])}｜徐專洧">
 <meta property="og:description" content="{e(p["lede"])}">
 <meta property="og:image" content="https://johnny-0120.github.io/{p.get("og", "img/share-zh.jpg")}">
+<link rel="canonical" href="https://johnny-0120.github.io/projects/{p["slug"]}.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/{p["slug"]}.html">
+<link rel="alternate" hreflang="en" href="https://johnny-0120.github.io/en/projects/{p["slug"]}.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
