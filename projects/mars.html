@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>火星車降落機｜徐專洧</title>
-<meta name="description" content="2026 火星任務火星車降落競賽的作品。自己用 ESP32 寫四軸飛控，再加一顆會看地面標記的相機，讓機體自己找降落點。">
+<meta name="description" content="2026 火星任務火星車降落競賽的作品。比賽要做一個著陸艙，帶著火星車從空中安全降落，再讓車子從艙裡開出來。">
 <meta property="og:title" content="火星車降落機｜徐專洧">
-<meta property="og:description" content="2026 火星任務火星車降落競賽的作品。自己用 ESP32 寫四軸飛控，再加一顆會看地面標記的相機，讓機體自己找降落點。">
+<meta property="og:description" content="2026 火星任務火星車降落競賽的作品。比賽要做一個著陸艙，帶著火星車從空中安全降落，再讓車子從艙裡開出來。">
 <meta property="og:image" content="https://johnny-0120.github.io/img/share-zh.jpg">
 <link rel="canonical" href="https://johnny-0120.github.io/projects/mars.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/mars.html">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body class="pj">
@@ -34,13 +34,16 @@
   <a class="pj-back" href="../#works">← 回到作品</a>
   <p class="pj-kind">硬體</p>
   <h1 class="pj-title">火星車降落機</h1>
-  <p class="pj-lede">2026 火星任務火星車降落競賽的作品。自己用 ESP32 寫四軸飛控，再加一顆會看地面標記的相機，讓機體自己找降落點。</p>
+  <p class="pj-lede">2026 火星任務火星車降落競賽的作品。比賽要做一個著陸艙，帶著火星車從空中安全降落，再讓車子從艙裡開出來。</p>
   <figure class="pj-cover"><img src="../img/mars-rover.jpg" alt="火星車降落機"></figure>
   <dl class="pj-meta"><div><dt>比賽</dt><dd>2026 火星任務　火星車降落競賽（東海大學、國立自然科學博物館）</dd></div><div><dt>時間</dt><dd>2026.10 – 2026.11</dd></div><div><dt>結果</dt><dd>完賽，成果不理想</dd></div><div><dt>角色</dt><dd>飛控、相機、機構設計（降落傘由同學製作）</dd></div><div><dt>技術</dt><dd>ESP32、XIAO ESP32S3 相機、MPU 姿態感測、BMP280 氣壓計、PID、3D 列印</dd></div></dl>
   
-  <section class="pj-sec"><h2>目標</h2><p>讓機體從空中自己找到地上的標記，穩穩降落。</p></section>
-<section class="pj-sec"><h2>做了什麼</h2><ul><li>主飛控：用 ESP32 自己寫四軸飛控，200 Hz 的控制迴圈裡做姿態估測和 PID，再用 BMP280 氣壓計算高度。</li><li>相機板：XIAO ESP32S3 相機負責看地面，辨識結果透過 UART 傳給主飛控；定位用 AprilTag 標記。</li><li>降落傘分離和脫離各用一顆伺服馬達控制，另外有保險開關，避免馬達意外啟動。</li><li>機體是 3D 列印的藍色框架。飛控、相機和機構都是我設計的，同學負責做降落傘。</li></ul></section>
-<section class="pj-sec"><h2>遇到的難題</h2><ul><li>ESP32 的開發工具不支援中文路徑，專案一放在中文資料夾就編譯失敗，最後把實體檔案放在英文路徑，再用資料夾連結對回來。</li><li>沒有接感測器時程式不能當機，所以加了故障偵測，感測器讀不到會自動重試並回報狀態。</li><li>比賽前一晚燒壞一顆特殊馬達，臨時買不到替換。先試三軸不穩，最後改成雙軸轉向，讓降落傘一直張著，用剩下的葉片控制方向。</li><li>第一天晚上用的學校電腦被 BitLocker 鎖住，隔天借筆電花一到兩個小時把程式推回來，救回一部分。之後關鍵零件我都會多備一份，程式做完一段就備份。</li></ul></section>
+  <section class="pj-sec"><h2>原本的設計</h2><p>我們的想法是把降落傘和螺旋槳放在一起。降落傘先讓機體慢下來，四顆螺旋槳負責保持平衡，再用一顆相機看地上的標記，讓機體自己找降落點。</p><p>控制飛行的程式和電路、相機、還有整個機體的結構都是我設計的，同學負責做降落傘。機體是我自己建模，再用 3D 列印做出來的。</p></section>
+<section class="pj-sec"><h2>機體裡有什麼</h2><ul><li>控制飛行的主板：用一塊叫 ESP32 的小型控制板，每秒讀 200 次感測器，算出機體歪了多少，再調整馬達把它拉正。高度用氣壓計來算。</li><li>負責看路的相機板：相機看到地上的方形標記後，算出它在哪個方向，再把結果傳給主板。</li><li>降落傘的控制：兩顆小馬達分別負責打開和脫離降落傘。另外加了保險開關，避免螺旋槳在準備時突然轉起來。</li></ul></section>
+<section class="pj-sec"><h2>做的時候卡住的地方</h2><ul><li>ESP32 的開發工具不能放在中文名稱的資料夾裡，一放就編譯失敗。最後把檔案搬到英文路徑才解決。</li><li>感測器沒接好時，程式會整個停住。後來加了故障偵測，讀不到就自動重試，並回報是哪裡出問題。</li></ul></section>
+<section class="pj-sec"><h2>我的心得：比賽前一晚，馬達燒壞了</h2><p>比賽的過程非常波折。比賽前一天晚上測試時，我的一顆馬達燒壞了。那是比較特別的馬達，沒辦法臨時在賽前買到。商家一次只能買四個，所以我當初只訂了一組。</p><p>這時候只剩下三顆馬達可以用。一開始先測試用三顆來轉向和後退，但太不穩定，後來改成只用兩顆來控制方向，並讓降落傘一直張著，用剩下的葉片做轉向。到最後其實已經不太像無人機了。</p></section>
+<section class="pj-sec"><h2>我的心得：程式也不見了</h2><p>比賽一共兩天。第一天做完測試後，當天晚上我用的學校電腦被 BitLocker 鎖住，那是 Windows 的硬碟加密功能，裡面的東西全部拿不出來。</p><p>隔天我借了一台筆電，花了大概一到兩個小時，從手邊還有的東西把程式推回來。雖然救回一部分，但很多東西還是不見了，最後的成果自然也不理想。</p></section>
+<section class="pj-sec"><h2>我的心得：學到的事</h2><p>雖然很衰、很辛苦，但也學到了很多。我原本根本不懂無人機，做完這個比賽才真的懂了。</p><p>還有兩個很實際的教訓：材料一定要多備一份，每一次做完一定要隨時備份。</p></section>
 
   <section class="pj-sec"><h2>3D 模型</h2><p>外艙、上蓋和螺旋槳護架都是我自己建模、再拿去 3D 列印的。可以拖曳轉過來看。</p>
     <figure class="m3d">

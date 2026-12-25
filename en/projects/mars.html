@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mars landing rover | Hsu Juan Wei</title>
-<meta name="description" content="Our entry for the Mission Mars 2026 Rover Landing Competition. We wrote our own quadcopter flight controller on an ESP32 and added a camera that reads ground markers, so the craft finds its landing spot by itself.">
+<meta name="description" content="My entry for the Mission Mars 2026 rover landing competition. The task: build a capsule that carries a rover down from the air, lands safely, and lets the rover drive out.">
 <meta property="og:title" content="Mars landing rover | Hsu Juan Wei">
-<meta property="og:description" content="Our entry for the Mission Mars 2026 Rover Landing Competition. We wrote our own quadcopter flight controller on an ESP32 and added a camera that reads ground markers, so the craft finds its landing spot by itself.">
+<meta property="og:description" content="My entry for the Mission Mars 2026 rover landing competition. The task: build a capsule that carries a rover down from the air, lands safely, and lets the rover drive out.">
 <meta property="og:image" content="https://johnny-0120.github.io/img/share-en.jpg">
 <link rel="canonical" href="https://johnny-0120.github.io/en/projects/mars.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/mars.html">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=49">
+<link rel="stylesheet" href="../../style.css?v=50">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body class="pj">
@@ -34,13 +34,16 @@
   <a class="pj-back" href="../#works">← Back to projects</a>
   <p class="pj-kind">Hardware</p>
   <h1 class="pj-title">Mars landing rover</h1>
-  <p class="pj-lede">Our entry for the Mission Mars 2026 Rover Landing Competition. We wrote our own quadcopter flight controller on an ESP32 and added a camera that reads ground markers, so the craft finds its landing spot by itself.</p>
+  <p class="pj-lede">My entry for the Mission Mars 2026 rover landing competition. The task: build a capsule that carries a rover down from the air, lands safely, and lets the rover drive out.</p>
   <figure class="pj-cover"><img src="../../img/mars-rover.jpg" alt="Mars landing rover"></figure>
   <dl class="pj-meta"><div><dt>Competition</dt><dd>Mission Mars 2026 Rover Landing Competition (Tunghai University, National Museum of Natural Science)</dd></div><div><dt>When</dt><dd>2026.10 – 2026.11</dd></div><div><dt>Result</dt><dd>Finished, but not the result we wanted</dd></div><div><dt>Role</dt><dd>Flight controller, camera and mechanism design (a classmate made the parachute)</dd></div><div><dt>Tech</dt><dd>ESP32, XIAO ESP32S3 camera, MPU attitude sensing, BMP280 barometer, PID, 3D printing</dd></div></dl>
   
-  <section class="pj-sec"><h2>Goal</h2><p>Get the craft to find a marker on the ground by itself and land steadily.</p></section>
-<section class="pj-sec"><h2>What I built</h2><ul><li>Flight controller: our own quadcopter firmware on an ESP32, running attitude estimation and PID in a 200 Hz loop, with a BMP280 barometer for altitude.</li><li>Camera board: a XIAO ESP32S3 camera watches the ground and sends what it sees to the flight controller over UART; positioning uses AprilTag markers.</li><li>Parachute release and separation each run on their own servo, and a safety switch keeps the motors from starting by accident.</li><li>The frame is 3D printed. I designed the flight controller, the camera system and the mechanism; a classmate made the parachute.</li></ul></section>
-<section class="pj-sec"><h2>What got in the way</h2><ul><li>The ESP32 toolchain can't handle Chinese folder names, so the build failed whenever the project sat in a Chinese-named folder. I moved the real files to an English path and linked the folder back.</li><li>The firmware must not crash when a sensor is missing, so I added fault detection: if a sensor can't be read, it retries automatically and reports its status.</li><li>The night before the competition a special motor burned out and no replacement could be found in time. Three-axis flight was unstable, so we switched to two-axis steering, kept the parachute open and used the remaining propellers to steer.</li><li>After day one, the school laptop I was using got locked by BitLocker. The next day I spent one to two hours on a borrowed laptop rebuilding the code and recovered part of it. Now I keep a spare of every key part and back up code after every step.</li></ul></section>
+  <section class="pj-sec"><h2>The original design</h2><p>Our idea was to combine a parachute with propellers. The parachute slows the capsule down, four propellers keep it balanced, and a camera looks for a marker on the ground so it can find the landing spot by itself.</p><p>I designed the flight control code and electronics, the camera system and the whole structure; a classmate made the parachute. I modelled the body myself and 3D printed it.</p></section>
+<section class="pj-sec"><h2>What is inside</h2><ul><li>Main flight controller: a small ESP32 board that reads the sensors 200 times a second, works out how far the body is tilting, and adjusts the motors to straighten it. A pressure sensor gives the height.</li><li>Camera board: when the camera sees the square marker on the ground, it works out the direction and passes it to the main board.</li><li>Parachute control: two small motors open and release the parachute. There is also a safety switch so the propellers cannot start while we are setting up.</li></ul></section>
+<section class="pj-sec"><h2>Where I got stuck</h2><ul><li>The ESP32 development tools fail if the project sits in a folder with a Chinese name. Moving the files to an English path fixed it.</li><li>The program used to freeze when a sensor was not connected properly. I added fault detection, so it retries and reports what went wrong.</li></ul></section>
+<section class="pj-sec"><h2>My notes: the night before, a motor burned out</h2><p>The competition was a bumpy ride. While testing the night before, one of my motors burned out. It was an unusual model that I could not replace in time. The shop sold them in fours, so I had only ordered one set.</p><p>That left three working motors. I first tried turning and reversing with three, but it was too unstable. In the end I steered with just two, kept the parachute open the whole way down, and used the remaining blades to turn. By then it was not much of a drone any more.</p></section>
+<section class="pj-sec"><h2>My notes: then the code was gone</h2><p>The competition ran for two days. After the first day of testing, the school computer I was using got locked by BitLocker, the Windows disk encryption feature, and I could not get anything out of it.</p><p>The next day I borrowed a laptop and spent an hour or two rebuilding the code from what I still had. I got part of it back, but a lot was gone, and the final result showed it.</p></section>
+<section class="pj-sec"><h2>My notes: what I took from it</h2><p>It was unlucky and exhausting, but I learned a lot. I knew nothing about drones before this competition, and now I do.</p><p>And two very practical lessons: always have spare parts, and back up every time you finish something.</p></section>
 
   <section class="pj-sec"><h2>3D models</h2><p>I modelled the shell, lid and propeller guards myself and 3D printed them. Drag to turn them around.</p>
     <figure class="m3d">

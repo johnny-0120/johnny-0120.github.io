@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRC XY balance module | Hsu Juan Wei</title>
-<meta name="description" content="Our Taiwan Robot Competition entry: a counterweight module for warehouse robots that makes tall loads less likely to tip when the robot turns or brakes.">
+<meta name="description" content="A balancing module for warehouse robots. When a load is stacked high, it moves a weight around so the robot is less likely to tip over in turns and under braking. This is our entry in the Taiwan Robot Competition.">
 <meta property="og:title" content="TRC XY balance module | Hsu Juan Wei">
-<meta property="og:description" content="Our Taiwan Robot Competition entry: a counterweight module for warehouse robots that makes tall loads less likely to tip when the robot turns or brakes.">
+<meta property="og:description" content="A balancing module for warehouse robots. When a load is stacked high, it moves a weight around so the robot is less likely to tip over in turns and under braking. This is our entry in the Taiwan Robot Competition.">
 <meta property="og:image" content="https://johnny-0120.github.io/img/share-en.jpg">
 <link rel="canonical" href="https://johnny-0120.github.io/en/projects/trc.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/trc.html">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=49">
+<link rel="stylesheet" href="../../style.css?v=50">
 </head>
 <body class="pj">
 <header class="bar">
@@ -33,14 +33,14 @@
   <a class="pj-back" href="../#works">← Back to projects</a>
   <p class="pj-kind">Hardware</p>
   <h1 class="pj-title">TRC XY balance module</h1>
-  <p class="pj-lede">Our Taiwan Robot Competition entry: a counterweight module for warehouse robots that makes tall loads less likely to tip when the robot turns or brakes.</p>
+  <p class="pj-lede">A balancing module for warehouse robots. When a load is stacked high, it moves a weight around so the robot is less likely to tip over in turns and under braking. This is our entry in the Taiwan Robot Competition.</p>
   <figure class="pj-cover"><img src="../../img/trc-xy.jpg" alt="TRC XY balance module"></figure>
   <dl class="pj-meta"><div><dt>Competition</dt><dd>Taiwan Robot Competition　Transportation & Logistics</dd></div><div><dt>Team</dt><dd>Salamander</dd></div><div><dt>Role</dt><dd>Mechanical concept and build</dd></div><div><dt>When</dt><dd>Since 2026.10</dd></div><div><dt>Status</dt><dd>Finalist as of 2026.12.24; build coming up</dd></div></dl>
   
-  <section class="pj-sec"><h2>The problem</h2><p>Factories stack loads high, so warehouse robots risk tipping over when they turn, brake or get bumped. Most sites just slow them down.</p></section>
-<section class="pj-sec"><h2>How it works</h2><ul><li>Load cells at the four corners of the platform measure force to work out which way the load is about to tip and how much margin is left.</li><li>Timing belts and linear rails on two axes move a counterweight: the Y axis carries the whole X mechanism, and the X axis carries the weight, so it can reach any point on the plane.</li><li>Each axis runs two 775 DC motors in sync, one per side, four in total, so the slides are loaded evenly and don't jam. We had planned eight; simulation showed four are enough.</li><li>The counterweight moves under PID plus S-curve control, with limits on speed and acceleration so the motion itself doesn't rock the robot.</li></ul></section>
-<section class="pj-sec"><h2>Simulation results</h2><ul><li>These are all computer simulations. Nothing has been measured on real hardware yet.</li><li>With the module on, tipping the robot takes about 11–12% more force, mainly because the module adds weight.</li><li>Under braking, the counterweight moves back first and wheel lift drops by about 21–43%, but the point where the robot starts to tip rises by only about 1%.</li><li>It can't react in time to a sudden hit, so it's meant for things the robot can anticipate: turns, braking and off-centre loads.</li></ul></section>
-<section class="pj-sec"><h2>What changes next</h2><ul><li>The moving counterweight doesn't do much yet: only 1 kg moves side to side, and the module's centre of mass sits 60 cm up.</li><li>The next version gets a heavier counterweight and a lower module. In simulation, 6 kg side to side with the centre of mass at 35 cm raises the tipping threshold in turns by 5.0–7.1%.</li><li>We passed the review and became official finalists on December 24, 2026. Next we build it and see if the numbers hold up.</li></ul></section>
+  <section class="pj-sec"><h2>The problem</h2><p>Factories and warehouses use driverless carts to move goods. The higher the stack, the more easily the cart tips over when it turns, brakes or gets bumped. Most sites simply run them slower, which slows everything down.</p></section>
+<section class="pj-sec"><h2>Our approach</h2><ul><li>We add a layer between the cart and its load with a weight that can move. If the cart is about to tip right, the weight moves left and holds it down.</li><li>How it knows: a sensor in each corner measures weight. Comparing the four shows which way the load leans and how close the cart is to tipping.</li><li>How it moves: two motors drive the weight front to back and two drive it side to side, using belts. That is four in total. We had planned eight, but simulation showed four are enough.</li><li>How it avoids making things worse: moving the weight too suddenly would shake the cart, so the controller speeds it up and slows it down gently.</li></ul></section>
+<section class="pj-sec"><h2>What the simulation showed</h2><ul><li>We have not built it yet. These numbers all come from computer simulation.</li><li>With the module on, it takes about 11–12% more force to push the cart over. That is mostly because the module makes the cart heavier.</li><li>The moving weight helps most under braking. By shifting back first, it cuts how far the wheels lift by about 21–43%. The point where the cart starts to tip rises by only about 1%.</li><li>If the cart is hit suddenly, the weight cannot react in time. It is meant for things you can see coming, such as turns, braking or an off-centre load.</li></ul></section>
+<section class="pj-sec"><h2>What changes next</h2><p>The simulation also showed us what is wrong. Only 1 kg moves side to side, and the module's centre of mass is 60 cm up, so it hardly helps in turns.</p><p>The next version will be heavier and lower. In simulation, 6 kg side to side with the centre of mass at 35 cm raises the tipping point in turns by 5.0–7.1%.</p><p>On December 24, 2026 we passed the review and became official finalists. Next we build the real thing and see how it compares with the simulation.</p></section>
 
   <section class="pj-sec"><h2>Photos</h2><div class="masonry"><button class="ph"><img src="../../img/trc-xy.jpg" alt="3D view" loading="lazy"></button><button class="ph"><img src="../../img/trc-xy-top.jpg" alt="Top view" loading="lazy"></button><button class="ph"><img src="../../img/trc-xy-side.jpg" alt="Side view" loading="lazy"></button></div></section>
   <nav class="pj-more"><p>More projects</p><a href="quantum.html">Quantum Fit Check Clinic</a><a href="wordmemo.html">WordMemo</a><a href="radar.html">CYCU Opportunity Radar</a><a href="mars.html">Mars landing rover</a></nav>

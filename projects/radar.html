@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中原機會雷達｜徐專洧</title>
-<meta name="description" content="每天自動整理八十多個公開來源的競賽、實習、獎學金、出國和講座公告，連中原各系所的網站都有，做成能搜尋、看截止日、請 AI 推薦的網站。">
+<meta name="description" content="把學校散在各處的比賽、實習、獎學金和講座公告，每天自動收集到同一個網站。可以搜尋、看截止日，也可以直接跟 AI 說你想找什麼。">
 <meta property="og:title" content="中原機會雷達｜徐專洧">
-<meta property="og:description" content="每天自動整理八十多個公開來源的競賽、實習、獎學金、出國和講座公告，連中原各系所的網站都有，做成能搜尋、看截止日、請 AI 推薦的網站。">
+<meta property="og:description" content="把學校散在各處的比賽、實習、獎學金和講座公告，每天自動收集到同一個網站。可以搜尋、看截止日，也可以直接跟 AI 說你想找什麼。">
 <meta property="og:image" content="https://johnny-0120.github.io/img/radar-awaken-force-silver.jpg">
 <link rel="canonical" href="https://johnny-0120.github.io/projects/radar.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/radar.html">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 </head>
 <body class="pj">
 <header class="bar">
@@ -33,7 +33,7 @@
   <a class="pj-back" href="../#works">← 回到作品</a>
   <p class="pj-kind">軟體</p>
   <h1 class="pj-title">中原機會雷達</h1>
-  <p class="pj-lede">每天自動整理八十多個公開來源的競賽、實習、獎學金、出國和講座公告，連中原各系所的網站都有，做成能搜尋、看截止日、請 AI 推薦的網站。</p>
+  <p class="pj-lede">把學校散在各處的比賽、實習、獎學金和講座公告，每天自動收集到同一個網站。可以搜尋、看截止日，也可以直接跟 AI 說你想找什麼。</p>
   <section class="pj-award" id="competition" aria-labelledby="competition-title">
     <figure class="pj-cover pj-award-photo">
       <img src="../img/radar-awaken-force-silver.jpg" width="1012" height="1800" alt="我在頒獎台上舉起原力覺醒創意構想類銀獎看板" fetchpriority="high">
@@ -41,18 +41,20 @@
     <div class="pj-award-copy">
       <p class="pj-award-meta">2026 年 12 月 16 日・機會獵人</p>
       <h2 id="competition-title">原力覺醒創意構想類銀獎</h2>
-      <h3>參賽心得</h3>
-      <p>開學時我常為了找比賽和講座，在好幾個校內網站之間來回找。我做了中原機會雷達，先讓自己用，再開放給其他同學。報名原力覺醒時，我想知道這個已經能操作的網站，別人用起來會不會也覺得有幫助。</p>
-      <p>當天我看著海報，依評審的反應調整講法。有位評審掃了 QR Code，親自試用「問問 AI」，後來還回來問更多細節。現場也有人建議把工具延伸給老師用。下次展演，我想更早把平板交給對方，讓他用自己的需求問一次，再聽他卡在哪裡。</p>
-      <p>佳作和銅獎頒完時，我以為自己沒機會了。聽到「機會獵人」拿到銀獎，走上台把看板舉起來，覺得自己的努力終於有了成果。接下來做作品，我還是想從自己真的遇過的問題出發，再找人試用。</p>
+      <h3>這是什麼比賽</h3>
+      <p>原力覺醒是中原大學電資學院的創意構想競賽，每一隊用海報向評審介紹自己的作品。我們的隊名是「機會獵人」，參賽作品就是中原機會雷達。</p>
+      <p>有一位評審現場掃了 QR Code，親自試用「問問 AI」，問了很多細節，後來又回來聽我講了一次。最後我們拿到創意構想類的銀獎。完整的參賽心得寫在這一頁的下面。</p>
     </div>
   </section>
   <dl class="pj-meta"><div><dt>時間</dt><dd>2026.10 起</dd></div><div><dt>狀態</dt><dd>已上線，精修中，還沒開始推廣</dd></div><div><dt>角色</dt><dd>發想、開發、維運（AI 輔助）</dd></div><div><dt>技術</dt><dd>TypeScript、React、Cloudflare Workers／D1／Vectorize、Google 登入、PWA 推播</dd></div><div><dt>資料量</dt><dd>10 月底搬家時一起搬了 5,228 筆公告</dd></div><div><dt>目前</dt><dd>首頁顯示整理了 1,416 則公告（2026.12.25）</dd></div></dl>
   <p class="work-links pj-links"><a href="https://cycu-radar-app.johnny970120.workers.dev" target="_blank" rel="noopener">打開網站 ↗</a><a href="https://github.com/johnny-0120/johnny-0120/blob/main/projects/cycu-opportunity-radar/README.md" target="_blank" rel="noopener">專案介紹 ↗</a></p>
-  <section class="pj-sec"><h2>為什麼做</h2><p>學校的競賽、實習、獎學金公告分散在十幾個網站，常常是看到的時候已經截止了。</p></section>
-<section class="pj-sec"><h2>我自己也在用</h2><p>越南交流和職涯探索競賽，都是我從雷達上看到的。</p></section>
-<section class="pj-sec"><h2>做了什麼</h2><ul><li>每天自動抓學校的公開公告來源，12 月起加上各系所的網站，補齊全文，再用 AI 分類標題、抓出截止日。</li><li>首頁有精選、截止時間表、收藏和重要提醒；手機可以裝成 App，收到推播。</li><li>「問問 AI」：跟它講自己的興趣和經驗，它會從公告裡挑適合的推薦。搜尋用 BM25 加語意搜尋，讓關鍵字不完全一樣也找得到。</li><li>首頁和分類插圖換成手繪風格的吉祥物「小雷」，有深色模式。</li><li>首頁直接問「你想找什麼？」：快截止、獎金補助、實習工作、比賽作品、學新技能、出國、創業，點一個就列出還能參加的機會。也有「系所限定」和「教職員」兩類。</li><li>截止時間表可以同時看公告截止、活動日期和自己的 iLearning 課程期限。</li><li>探索頁多了「學業機會」，整理免修、抵免和學分相關的公告。</li><li>公告內文會自動分大標、小標，加上「重點速覽」。</li><li>第一次用可以看「30 秒學會用」；想用自己的 AI，也能把整理好的內容複製過去問。</li></ul></section>
-<section class="pj-sec"><h2>遇到的難題</h2><ul><li>學校來源很多，常有某個網站逾時或回 503。抓取改成一個來源失敗不影響其他來源，也幫每個來源設了時間上限。</li><li>AI 分類每天有用量上限，所以分批處理、先存結果再確認，不會重複花額度。</li><li>10 月底把整個網站搬到 Cloudflare，5,228 筆資料搬完後兩邊的筆數和雜湊都核對過。</li></ul></section>
+  <section class="pj-sec"><h2>為什麼做</h2><p>學校的比賽、實習和獎學金公告，分散在各個處室和系所的網站。想找機會，就得一個一個網站打開來看，常常是看到的時候已經截止了。</p><p>開學的時候我就想：如果能把這些資訊全部集中在一起，再按照我想要的方式推播給我，那不是很好嗎？我自己也用得到，所以就把它做成網站，讓大家可以一起使用。</p><p>後來我自己也真的靠它找到機會：越南交流和職涯探索競賽，都是從這裡看到的。</p></section>
+<section class="pj-sec"><h2>可以怎麼用</h2><ul><li>直接找：首頁有快截止、獎金補助、實習工作、比賽作品、學新技能、出國、創業等分類，點一個就列出還能參加的機會。也有「系所限定」和「教職員」兩類。</li><li>問 AI：不知道要找什麼的時候，打開「問問 AI」，像聊天一樣說自己的科系、興趣和經驗，它會從公告裡挑出適合的。</li><li>看期限：截止時間表把報名截止、活動日期和自己的課程作業期限放在同一個月曆上。</li><li>收藏和提醒：看到想參加的可以先存起來。手機可以把它裝成 App，收到推播。</li></ul></section>
+<section class="pj-sec"><h2>它背後怎麼運作</h2><ul><li>每天自動看八十多個公開網站，包含學校各處室，12 月起也加上各系所的網站。看到新公告就把全文抓下來，再由 AI 分類、找出截止日。</li><li>搜尋除了比對關鍵字，也會比對意思，所以用字不完全一樣也找得到。</li><li>網站的吉祥物叫「小雷」。白天和夜間兩種畫面都有。</li></ul></section>
+<section class="pj-sec"><h2>遇到的難題</h2><ul><li>來源很多，常常有某個網站特別慢或連不上。所以我讓每個來源各跑各的，也設了等待時間上限，一個壞掉不會影響其他的。</li><li>AI 每天能用的次數有限，所以公告分批處理，先把結果存好再做下一批，不會重複花額度。</li><li>10 月底網站換了主機，5,228 筆公告要整批搬過去。搬完後逐一核對兩邊的筆數和內容，確定沒有漏掉。</li></ul></section>
+<section class="pj-sec"><h2>參賽心得：為什麼拿它去比原力覺醒</h2><p>之所以想拿「中原機會雷達」去比這一場，是因為我已經做出一個大概的雛形，想拿去比賽試試看，也希望藉此驗證這個想法到底是否真的可行。</p><p>比賽前我最有把握的是「問問 AI」，因為這是一般公告網站沒有的功能。只要說出自己的需求，它就會分析，然後推薦適合的活動。我最擔心的是其他組實力很強，做出更能切中痛點的作品。不過說真的，也沒有到過度焦慮，就是抱著順其自然的心態過去。</p></section>
+<section class="pj-sec"><h2>參賽心得：在展場的那一天</h2><p>到了現場，第一眼看到好多海報，發現我們的展位在很後面，幾乎沒有人會走過去。當下心情有點複雜，想著這樣要怎麼吸引評審。</p><p>第一位評審大多在低頭寫自己的東西。我還是持續介紹、說明創新的地方在哪裡，也拿平板給他看畫面，但他沒有進一步操作或提問，我心裡還是有點心灰意冷。</p><p>第二位評審非常認真聽我介紹，覺得方向很好。我們聊了很多細節，他真的掃了 QR Code 試用「問問 AI」，後來甚至又回來聽我講了一次。他給了我很多建議，我之後也會參考這些建議繼續做。</p><p>現場我其實沒有照原本的講稿走，很多都是看著海報，依照評審的反應直接講。也有人建議可以讓老師使用，因為比起學生，教師平常不見得有那麼多資源。後來網站就多了「教職員」這一類。</p><p>我也去看了其他作品：有一組用彈簧和各種小零件組出一個避震器，非常酷；有個朋友做了能發電的避震器；還有一位朋友用橫向平衡的方式篩花生，最後拿到金獎。看了這麼多作品，我發現從實際應用出發的作品比較吃香，我的作品正好切在這一塊，這應該也是這次能得獎的原因。</p></section>
+<section class="pj-sec"><h2>參賽心得：銀獎，還有接下來</h2><p>頒獎前，我以為自己大概只會拿到佳作或銅獎。當銅獎跟佳作都頒完時，我想說慘了，這次是不是沒機會得獎了，心情一度掉到谷底。結果宣布銀獎是我們時，真的超級開心，走上台拿看板時整個人非常感動。</p><p>從準備到頒獎，我最滿意的是自己講解時的表現。前一天很累、幾乎沒睡，當天還是全力以赴介紹作品在做什麼，也在過程中理清了自己的思緒，更清楚未來該往哪個方向發展。</p><p>如果能重來一次，我不會讓自己前一天那麼晚睡。另外，就算評審當下沒看我，我也一定要引導他實際操作網站，這樣他才能真正體會到作品的好。</p><p>之後做作品，我要多從真的痛點出發，也要更理解自己的作品在做什麼，讓別人詢問的時候，不會覺得我沒有真材實料。原本沒有想過真的會得名，只是想拿自己的作品去試試看，結果它真的拿到了成果。</p></section>
 
   <section class="pj-sec"><h2>照片</h2><div class="masonry"><button class="ph"><img src="../img/radar.jpg?v=5" alt="中原機會雷達首頁" loading="lazy"></button><button class="ph"><img src="../img/radar-explore.jpg?v=5" alt="探索機會" loading="lazy"></button><button class="ph"><img src="../img/radar-calendar.jpg?v=5" alt="截止時間表" loading="lazy"></button><button class="ph"><img src="../img/radar-ai.jpg?v=5" alt="問問 AI" loading="lazy"></button><button class="ph"><img src="../img/radar-mobile.jpg?v=5" alt="手機版首頁" loading="lazy"></button></div></section>
   <nav class="pj-more"><p>其他作品</p><a href="quantum.html">量子健檢門診</a><a href="wordmemo.html">WordMemo 單字記憶</a><a href="mars.html">火星車降落機</a><a href="trc.html">TRC XY 平衡模塊</a></nav>

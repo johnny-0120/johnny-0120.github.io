@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WordMemo 單字記憶｜徐專洧</title>
-<meta name="description" content="給高中生的英文單字網站。先測程度，再用記憶法和間隔複習把字背起來，造句和作文交給 AI 改，老師可以開班出題。">
+<meta name="description" content="給高中生背英文單字的網站。先測出程度，再用諧音、故事這些好記的方法把字記起來，老師也能看到學生學到哪裡。">
 <meta property="og:title" content="WordMemo 單字記憶｜徐專洧">
-<meta property="og:description" content="給高中生的英文單字網站。先測程度，再用記憶法和間隔複習把字背起來，造句和作文交給 AI 改，老師可以開班出題。">
+<meta property="og:description" content="給高中生背英文單字的網站。先測出程度，再用諧音、故事這些好記的方法把字記起來，老師也能看到學生學到哪裡。">
 <meta property="og:image" content="https://johnny-0120.github.io/img/share-zh.jpg">
 <link rel="canonical" href="https://johnny-0120.github.io/projects/wordmemo.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/wordmemo.html">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 </head>
 <body class="pj">
 <header class="bar">
@@ -33,13 +33,14 @@
   <a class="pj-back" href="../#works">← 回到作品</a>
   <p class="pj-kind">軟體</p>
   <h1 class="pj-title">WordMemo 單字記憶</h1>
-  <p class="pj-lede">給高中生的英文單字網站。先測程度，再用記憶法和間隔複習把字背起來，造句和作文交給 AI 改，老師可以開班出題。</p>
+  <p class="pj-lede">給高中生背英文單字的網站。先測出程度，再用諧音、故事這些好記的方法把字記起來，老師也能看到學生學到哪裡。</p>
   <figure class="pj-cover"><img src="../img/wordmemo.jpg?v=3" data-dark="../img/wordmemo-dark.jpg?v=3" alt="WordMemo 單字記憶"></figure>
   <dl class="pj-meta"><div><dt>時間</dt><dd>2026.03 第一版　2026.11 重寫上線</dd></div><div><dt>狀態</dt><dd>已上線，精修中，之後給我的家教學生用</dd></div><div><dt>角色</dt><dd>獨立開發（AI 輔助）</dd></div><div><dt>技術</dt><dd>Cloudflare Workers、D1、OpenRouter、Google 登入、PWA</dd></div><div><dt>費用</dt><dd>全部用免費方案</dd></div></dl>
   <p class="work-links pj-links"><a href="https://wordmemo.johnny970120.workers.dev/about" target="_blank" rel="noopener">看介紹 ↗</a><a href="https://wordmemo.johnny970120.workers.dev" target="_blank" rel="noopener">直接試用 ↗</a></p>
-  <section class="pj-sec"><h2>為什麼做</h2><p>我試過網路上的單字工具，用完還是沒真正學起來，所以自己做一個。我最看重兩件事：用諧音幫忙記，因為對我來說最好記；還有讓老師看得到學生現在學到哪。</p></section>
-<section class="pj-sec"><h2>做了什麼</h2><ul><li>程度測驗：從選的年級開始，每 4 題決定升一級或降一級，最多 28 題，找到適合的起點。</li><li>記憶法：每個字配字根、諧音、聯想故事、例句或搭配詞，挑一個最適合自己的記。</li><li>間隔複習：答錯的字很快會再出現，答對的隔久一點。難度看最近 60 題的答對率，每輪結束也會問「太簡單、剛好、太難」來微調。</li><li>AI 造句和作文批改，指出文法問題並給改寫建議。</li><li>老師端：可以開班、出四種任務（單字範圍、自訂單字、測驗、作文），每個任務有結果頁，也看得到學生的上線次數、練習時段和最常錯的字。</li><li>單字庫是大考中心高中 6000 字，另外有英檢、多益、雅思、托福。手機打開就能用，不登入也能先試。</li></ul></section>
-<section class="pj-sec"><h2>遇到的難題</h2><ul><li>第一版是用 Flask 寫的，要一直開著主機。後來整個改寫成 Cloudflare Workers 加 D1 資料庫，不用自己顧伺服器，也能用免費方案撐住。</li><li>AI 模型用的是免費額度，所以免登入試用的人不能用 AI 功能和班級，避免額度一下就被用光。</li><li>測試時發現一般老師可以把別人的學生拉進自己的班級，這是權限漏洞，修掉了。</li></ul></section>
+  <section class="pj-sec"><h2>為什麼做</h2><p>我試過網路上的單字工具，用完還是沒真正學起來。所以我想自己做一個，要給我的家教學生用。</p><p>我最看重兩件事。第一是用諧音幫忙記，因為諧音非常好記。第二是老師要看得到學生目前的學習狀況，才知道接下來該教什麼。</p></section>
+<section class="pj-sec"><h2>學生怎麼用</h2><ul><li>先做程度測驗：從自己的年級開始，每 4 題看一次表現，答得好就變難、答不好就變簡單，最多 28 題就能找到適合的起點。</li><li>再用記憶法背單字：每個字都配上字根、諧音、小故事、例句或常見搭配，挑一個自己最好記的。</li><li>答錯的字很快會再出現，答對的字隔久一點才複習。太簡單或太難都可以說，它會跟著調整。</li><li>學會的字可以拿來造句、寫作文，AI 會指出文法問題，並建議怎麼改。</li><li>單字以大考中心公布的高中 6000 字為主，也有英檢、多益、雅思和托福。手機打開就能用，不登入也可以先試。</li></ul></section>
+<section class="pj-sec"><h2>老師怎麼用</h2><p>老師可以開一個班級，指派單字範圍、自訂單字、測驗或作文。每個任務都有結果頁，看得到誰做完了、學生什麼時候練習，還有最常錯的是哪些字。</p></section>
+<section class="pj-sec"><h2>遇到的難題</h2><ul><li>第一版需要一台一直開著的主機。後來我把它整個重寫，搬到 Cloudflare 的雲端服務上，不用自己顧主機，也能用免費方案。</li><li>AI 批改用的是免費額度，用完就沒了。所以沒有登入的人不能用 AI 功能，避免額度一下子被用光。</li><li>測試時發現，一般老師竟然可以把別人的學生拉進自己的班級。這是權限的漏洞，已經修掉了。</li></ul></section>
 
   <section class="pj-sec"><h2>照片</h2><div class="masonry"><button class="ph"><img src="../img/wordmemo.jpg?v=3" alt="WordMemo 首頁" loading="lazy"></button></div></section>
   <nav class="pj-more"><p>其他作品</p><a href="quantum.html">量子健檢門診</a><a href="radar.html">中原機會雷達</a><a href="mars.html">火星車降落機</a><a href="trc.html">TRC XY 平衡模塊</a></nav>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRC XY 平衡模塊｜徐專洧</title>
-<meta name="description" content="臺灣機器人競賽的作品：裝在物流無人車上的配重補償模組，讓疊高的貨物在轉彎、煞車時比較不容易翻倒。">
+<meta name="description" content="一個裝在物流無人車上的平衡裝置。貨疊得太高時，它會移動一塊配重，讓車子在轉彎和煞車時比較不容易翻倒。這是我們參加臺灣機器人競賽的作品。">
 <meta property="og:title" content="TRC XY 平衡模塊｜徐專洧">
-<meta property="og:description" content="臺灣機器人競賽的作品：裝在物流無人車上的配重補償模組，讓疊高的貨物在轉彎、煞車時比較不容易翻倒。">
+<meta property="og:description" content="一個裝在物流無人車上的平衡裝置。貨疊得太高時，它會移動一塊配重，讓車子在轉彎和煞車時比較不容易翻倒。這是我們參加臺灣機器人競賽的作品。">
 <meta property="og:image" content="https://johnny-0120.github.io/img/share-zh.jpg">
 <link rel="canonical" href="https://johnny-0120.github.io/projects/trc.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/trc.html">
@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317243A'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23EDF4FC' font-family='serif'>洧</text></svg>">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../fonts/wan-sb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=49">
+<link rel="stylesheet" href="../style.css?v=50">
 </head>
 <body class="pj">
 <header class="bar">
@@ -33,14 +33,14 @@
   <a class="pj-back" href="../#works">← 回到作品</a>
   <p class="pj-kind">硬體</p>
   <h1 class="pj-title">TRC XY 平衡模塊</h1>
-  <p class="pj-lede">臺灣機器人競賽的作品：裝在物流無人車上的配重補償模組，讓疊高的貨物在轉彎、煞車時比較不容易翻倒。</p>
+  <p class="pj-lede">一個裝在物流無人車上的平衡裝置。貨疊得太高時，它會移動一塊配重，讓車子在轉彎和煞車時比較不容易翻倒。這是我們參加臺灣機器人競賽的作品。</p>
   <figure class="pj-cover"><img src="../img/trc-xy.jpg" alt="TRC XY 平衡模塊"></figure>
   <dl class="pj-meta"><div><dt>比賽</dt><dd>臺灣機器人競賽　運輸物流應用領域</dd></div><div><dt>隊伍</dt><dd>蠑螈</dd></div><div><dt>角色</dt><dd>機械構想、製作</dd></div><div><dt>時間</dt><dd>2026.10 起</dd></div><div><dt>狀態</dt><dd>2026.12.24 正式入圍，準備做實體</dd></div></dl>
   
-  <section class="pj-sec"><h2>要解決的問題</h2><p>工廠常把貨物疊得很高，無人車轉彎、煞車或被撞時有翻倒的風險，現場多半只能放慢速度。</p></section>
-<section class="pj-sec"><h2>怎麼做</h2><ul><li>載台四個角裝荷重元，量四個角的受力，算出往哪一邊快要倒、還剩多少餘裕。</li><li>X、Y 兩軸用同步帶和直線滑軌帶動一塊配重，Y 軸帶整組 X 機構，X 軸帶配重，在平面上移到需要的位置。</li><li>每一軸用 2 顆 775 直流馬達左右同步驅動，兩軸共 4 顆，讓滑台受力平均、不會卡住。原本規劃 8 顆，模擬後發現 4 顆就夠。</li><li>配重的移動用 PID 加 S 曲線控制，限制速度和加速度，避免移動時反而晃到車體。</li></ul></section>
-<section class="pj-sec"><h2>模擬結果</h2><ul><li>以下都是電腦模擬，還沒有實測。</li><li>裝上模組後，要把車子推倒的力多了約 11–12%，主要是因為模組讓車子變重。</li><li>煞車時配重先往後移，輪子離地的高度少了約 21–43%，但車子開始翻倒的門檻只提高約 1%。</li><li>突然被撞時配重來不及反應，所以它是用在可以預期的轉彎、煞車和貨物放偏。</li></ul></section>
-<section class="pj-sec"><h2>接下來要改的地方</h2><ul><li>主動配重目前效果還小：左右方向能動的配重只有 1 公斤，模組重心又在 60 公分高。</li><li>下一版要加重配重、把模組裝低。模擬中左右配重加到 6 公斤、重心降到 35 公分，轉彎的翻覆門檻可以提高 5.0–7.1%。</li><li>2026 年 12 月 24 日通過競賽審查、正式入圍，接下來做實體來驗證。</li></ul></section>
+  <section class="pj-sec"><h2>要解決的問題</h2><p>工廠和倉庫會用無人車搬貨。貨物疊得越高，車子轉彎、煞車或被撞到時就越容易翻倒，所以現場多半只能讓車子開慢一點，搬貨也就跟著變慢。</p></section>
+<section class="pj-sec"><h2>我們的做法</h2><ul><li>我們在車子和貨物之間加一層裝置，裡面有一塊會移動的配重。車子快要往右倒，配重就往左移，把車子壓回來。</li><li>怎麼知道車子快倒了：裝置的四個角各有一個量重量的感測器。比較四個角的受力，就能算出重量偏向哪一邊、離翻倒還有多遠。</li><li>怎麼移動配重：前後和左右各用 2 顆馬達，透過皮帶帶動配重，總共 4 顆。原本規劃 8 顆，模擬後發現 4 顆就夠。</li><li>怎麼不幫倒忙：配重移動得太突然，反而會晃到車子。所以控制程式會讓它慢慢加速、慢慢停下來。</li></ul></section>
+<section class="pj-sec"><h2>電腦模擬的結果</h2><ul><li>目前還沒有做出實體，下面都是電腦模擬的數字。</li><li>裝上這個裝置後，要多用約 11–12% 的力才推得倒車子。不過這主要是因為裝置本身讓車子變重。</li><li>配重在煞車時最有用。它先往後移，輪子被抬離地面的高度就少了約 21–43%。但車子開始翻倒的門檻只提高約 1%。</li><li>如果是突然被撞，配重來不及反應。所以它適合用在可以事先知道的情況，像是轉彎、煞車，或是貨物放偏了。</li></ul></section>
+<section class="pj-sec"><h2>接下來要改的地方</h2><p>模擬也讓我們看到問題：左右方向能動的配重只有 1 公斤，整個裝置的重心又在 60 公分高，所以轉彎時幾乎幫不上忙。</p><p>下一版要把配重加重、裝置裝低。模擬中，把左右配重加到 6 公斤、重心降到 35 公分，轉彎時的翻倒門檻可以提高 5.0–7.1%。</p><p>2026 年 12 月 24 日，我們通過競賽審查、正式入圍。接下來要把實體做出來，看看真的東西和模擬差多少。</p></section>
 
   <section class="pj-sec"><h2>照片</h2><div class="masonry"><button class="ph"><img src="../img/trc-xy.jpg" alt="整體 3D 圖" loading="lazy"></button><button class="ph"><img src="../img/trc-xy-top.jpg" alt="俯視圖" loading="lazy"></button><button class="ph"><img src="../img/trc-xy-side.jpg" alt="側面" loading="lazy"></button></div></section>
   <nav class="pj-more"><p>其他作品</p><a href="quantum.html">量子健檢門診</a><a href="wordmemo.html">WordMemo 單字記憶</a><a href="radar.html">中原機會雷達</a><a href="mars.html">火星車降落機</a></nav>
