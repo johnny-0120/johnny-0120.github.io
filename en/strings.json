@@ -598,5 +598,10 @@
 "接下來要改的地方": "What changes next",
 "主動配重目前效果還小：左右方向能動的配重只有 1 公斤，模組重心又在 60 公分高。": "The moving counterweight doesn't do much yet: only 1 kg moves side to side, and the module's centre of mass sits 60 cm up.",
 "下一版要加重配重、把模組裝低。模擬中左右配重加到 6 公斤、重心降到 35 公分，轉彎的翻覆門檻可以提高 5.0–7.1%。": "The next version gets a heavier counterweight and a lower module. In simulation, 6 kg side to side with the centre of mass at 35 cm raises the tipping threshold in turns by 5.0–7.1%.",
-"2026 年 12 月 24 日通過競賽審查、正式入圍，接下來做實體來驗證。": "We passed the review and became official finalists on December 24, 2026. Next we build it and see if the numbers hold up."
+"2026 年 12 月 24 日通過競賽審查、正式入圍，接下來做實體來驗證。": "We passed the review and became official finalists on December 24, 2026. Next we build it and see if the numbers hold up.",
+"為桃園做研究　外牆清洗機器人": "Research for Taoyuan　Facade-cleaning robot",
+"題目是「桃園凹陷外牆清洗機構實作研究」，報名研究實作組，我是團隊代表人。": "A Taoyuan City Government research competition for university students. Our entry is a mechanism for cleaning recessed building facades, and I'm the team representative.",
+"現在洗大樓外牆，多半還是要人吊在高空。最難洗的是往內凹的牆面，人要反覆擺盪補洗，機器也不容易進去。": "Cleaning a high-rise facade still mostly means people hanging from ropes. Recessed walls are the hardest part: workers have to swing in again and again, and machines struggle to get inside.",
+"我們想做一台清洗機器人，讓人留在屋頂或地面，機器上牆。先做低高度的原型，再和人工清洗比較洗淨程度、工時和用水。": "We want to build a robot that goes on the wall while people stay on the roof or the ground. First comes a low-height prototype, then a comparison with manual cleaning on cleanliness, labour time and water use.",
+"團隊四個人，指導老師是陳永祥老師。現在在機構設計階段。": "There are four of us, advised by Prof. Chen (陳永祥). We're at the mechanical design stage."
 }
