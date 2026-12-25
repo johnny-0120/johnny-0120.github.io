@@ -12,7 +12,7 @@ chars = ''.join(sorted(set(text)))
 fonts = {'GenWanMin2TW-SB.otf': 'wan-sb.woff2',
          'GenSekiGothic2TW-R.otf': 'seki-r.woff2', 'GenSekiGothic2TW-M.otf': 'seki-m.woff2'}
 # 明體只用在標題類的地方，只挑那些字，檔案小很多（style.css 裡 font-family:var(--serif) 的那些）
-SERIF_CLASS = 'bar-name|tl-year|video-card|stage-lede|miss-what|contact-big|intro-name|pg-t|pg-label|pj-title|pj-more|pj-sec'
+SERIF_CLASS = 'bar-name|tl-year|video-card|stage-lede|miss-what|contact-big|intro-name|pg-t|pg-label|pj-title|pj-more'
 pages = [here / 'index.html', here / 'en' / 'index.html'] + sorted(here.glob('projects/*.html')) + sorted(here.glob('en/projects/*.html'))
 serif = ''
 for pg in pages:
