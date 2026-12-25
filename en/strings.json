@@ -603,5 +603,9 @@
 "題目是「桃園凹陷外牆清洗機構實作研究」，報名研究實作組，我是團隊代表人。": "A Taoyuan City Government research competition for university students. Our entry is a mechanism for cleaning recessed building facades, and I'm the team representative.",
 "現在洗大樓外牆，多半還是要人吊在高空。最難洗的是往內凹的牆面，人要反覆擺盪補洗，機器也不容易進去。": "Cleaning a high-rise facade still mostly means people hanging from ropes. Recessed walls are the hardest part: workers have to swing in again and again, and machines struggle to get inside.",
 "我們想做一台清洗機器人，讓人留在屋頂或地面，機器上牆。先做低高度的原型，再和人工清洗比較洗淨程度、工時和用水。": "We want to build a robot that goes on the wall while people stay on the roof or the ground. First comes a low-height prototype, then a comparison with manual cleaning on cleanliness, labour time and water use.",
-"團隊四個人，指導老師是陳永祥老師。現在在機構設計階段。": "There are four of us, advised by Prof. Chen (陳永祥). We're at the mechanical design stage."
+"團隊四個人，指導老師是陳永祥老師。現在在機構設計階段。": "There are four of us, advised by Prof. Chen (陳永祥). We're at the mechanical design stage.",
+"做了兩個任務：LINE 公事小精靈，還有幫火鍋店老闆算利潤的「這鍋有賺嗎？」。": "Two projects so far: LINE Work Elf, and a profit calculator for hot pot restaurant owners.",
+"12 月做了「這鍋有賺嗎？」：老闆填售價、進貨價和賣了幾份，就看得到每一鍋賺多少。它也用農業部的公開行情，每天預測下次進貨的菜價。": "In December I built a tool for hot pot restaurant owners. They enter prices, ingredient costs and how many they sold, and see what each pot earns. It also uses open market data from the Ministry of Agriculture to predict ingredient prices for the next order, updated daily.",
+"打開「這鍋有賺嗎？」 ↗": "Open the hot pot tool (Chinese) ↗",
+"「這鍋有賺嗎？」首頁": "Hot pot profit calculator home page"
 }
