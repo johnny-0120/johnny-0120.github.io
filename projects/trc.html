@@ -35,11 +35,12 @@
   <h1 class="pj-title">TRC XY 平衡模塊</h1>
   <p class="pj-lede">臺灣機器人競賽的作品：裝在物流無人車上的配重補償模組，讓疊高的貨物在轉彎、煞車時比較不容易翻倒。</p>
   <figure class="pj-cover"><img src="../img/trc-xy.jpg" alt="TRC XY 平衡模塊"></figure>
-  <dl class="pj-meta"><div><dt>比賽</dt><dd>臺灣機器人競賽　運輸物流應用領域</dd></div><div><dt>隊伍</dt><dd>蠑螈</dd></div><div><dt>角色</dt><dd>機械構想、製作</dd></div><div><dt>時間</dt><dd>2026.10 起</dd></div><div><dt>狀態</dt><dd>已確認入圍，準備動工做實體</dd></div></dl>
+  <dl class="pj-meta"><div><dt>比賽</dt><dd>臺灣機器人競賽　運輸物流應用領域</dd></div><div><dt>隊伍</dt><dd>蠑螈</dd></div><div><dt>角色</dt><dd>機械構想、製作</dd></div><div><dt>時間</dt><dd>2026.10 起</dd></div><div><dt>狀態</dt><dd>2026.12.24 正式入圍，準備做實體</dd></div></dl>
   
   <section class="pj-sec"><h2>要解決的問題</h2><p>工廠常把貨物疊得很高，無人車轉彎、煞車或被撞時有翻倒的風險，現場多半只能放慢速度。</p></section>
-<section class="pj-sec"><h2>怎麼做</h2><ul><li>載台四個角裝荷重元，量四個角的受力，算出往哪一邊快要倒、還剩多少餘裕。</li><li>X、Y 兩軸用同步帶和直線滑軌帶動一塊配重，Y 軸帶整組 X 機構，X 軸帶配重，在平面上移到需要的位置。</li><li>每一軸 4 顆 775 直流馬達左右同步驅動，兩軸共 8 顆，讓滑台受力平均、不會卡住。</li><li>配重的移動用 PID 加 S 曲線控制，限制速度和加速度，避免移動時反而晃到車體。</li></ul></section>
-<section class="pj-sec"><h2>目前進度</h2><ul><li>8 頁技術說明書裡的初步模擬：加裝模組後，靜態傾倒臨界力提升約 11–12%。</li><li>已經確認入圍，現在準備動工做實體。</li></ul></section>
+<section class="pj-sec"><h2>怎麼做</h2><ul><li>載台四個角裝荷重元，量四個角的受力，算出往哪一邊快要倒、還剩多少餘裕。</li><li>X、Y 兩軸用同步帶和直線滑軌帶動一塊配重，Y 軸帶整組 X 機構，X 軸帶配重，在平面上移到需要的位置。</li><li>每一軸用 2 顆 775 直流馬達左右同步驅動，兩軸共 4 顆，讓滑台受力平均、不會卡住。原本規劃 8 顆，模擬後發現 4 顆就夠。</li><li>配重的移動用 PID 加 S 曲線控制，限制速度和加速度，避免移動時反而晃到車體。</li></ul></section>
+<section class="pj-sec"><h2>模擬結果</h2><ul><li>以下都是電腦模擬，還沒有實測。</li><li>裝上模組後，要把車子推倒的力多了約 11–12%，主要是因為模組讓車子變重。</li><li>煞車時配重先往後移，輪子離地的高度少了約 21–43%，但車子開始翻倒的門檻只提高約 1%。</li><li>突然被撞時配重來不及反應，所以它是用在可以預期的轉彎、煞車和貨物放偏。</li></ul></section>
+<section class="pj-sec"><h2>接下來要改的地方</h2><ul><li>主動配重目前效果還小：左右方向能動的配重只有 1 公斤，模組重心又在 60 公分高。</li><li>下一版要加重配重、把模組裝低。模擬中左右配重加到 6 公斤、重心降到 35 公分，轉彎的翻覆門檻可以提高 5.0–7.1%。</li><li>2026 年 12 月 24 日通過競賽審查、正式入圍，接下來做實體來驗證。</li></ul></section>
 
   <section class="pj-sec"><h2>照片</h2><div class="masonry"><button class="ph"><img src="../img/trc-xy.jpg" alt="整體 3D 圖" loading="lazy"></button><button class="ph"><img src="../img/trc-xy-top.jpg" alt="俯視圖" loading="lazy"></button><button class="ph"><img src="../img/trc-xy-side.jpg" alt="側面" loading="lazy"></button></div></section>
   <nav class="pj-more"><p>其他作品</p><a href="quantum.html">量子健檢門診</a><a href="wordmemo.html">WordMemo 單字記憶</a><a href="radar.html">中原機會雷達</a><a href="mars.html">火星車降落機</a></nav>
