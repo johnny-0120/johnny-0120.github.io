@@ -607,5 +607,13 @@
 "做了兩個任務：LINE 公事小精靈，還有幫火鍋店老闆算利潤的「這鍋有賺嗎？」。": "Two projects so far: LINE Work Elf, and a profit calculator for hot pot restaurant owners.",
 "12 月做了「這鍋有賺嗎？」：老闆填售價、進貨價和賣了幾份，就看得到每一鍋賺多少。它也用農業部的公開行情，每天預測下次進貨的菜價。": "In December I built a tool for hot pot restaurant owners. They enter prices, ingredient costs and how many they sold, and see what each pot earns. It also uses open market data from the Ministry of Agriculture to predict ingredient prices for the next order, updated daily.",
 "打開「這鍋有賺嗎？」 ↗": "Open the hot pot tool (Chinese) ↗",
-"「這鍋有賺嗎？」首頁": "Hot pot profit calculator home page"
+"「這鍋有賺嗎？」首頁": "Hot pot profit calculator home page",
+"每天自動看八十多個公開來源，連各系所網站都有，整理成學生用得到的機會。已經上線，還在精修、還沒推廣。": "Checks more than 80 public sources every day, department websites included, and turns them into opportunities students can use. Live, still being refined and not promoted yet.",
+"每天自動抓八十多個公開來源，連各系所網站都有，整理成能搜尋的列表和截止時間表，可以收藏。跟 AI 講自己的興趣和經驗，它會從公告裡挑適合的推薦。架在 Cloudflare。": "It checks more than 80 public sources every day, department websites included, and builds a searchable list and deadline calendar with bookmarks. Tell the AI your interests and experience and it recommends notices that fit. Runs on Cloudflare.",
+"每天自動整理八十多個公開來源的競賽、實習、獎學金、出國和講座公告，連中原各系所的網站都有，做成能搜尋、看截止日、請 AI 推薦的網站。": "Every day it gathers competition, internship, scholarship, exchange and talk notices from more than 80 public sources, CYCU department websites included, into one site you can search, sort by deadline, and ask AI for recommendations.",
+"首頁顯示整理了 1,416 則公告（2026.12.25）": "The home page shows 1,416 notices sorted (2026.12.25)",
+"每天自動抓學校的公開公告來源，12 月起加上各系所的網站，補齊全文，再用 AI 分類標題、抓出截止日。": "Every day it collects notices from public school sources, with department websites added in December, fills in the full text, and uses AI to classify them and pull out deadlines.",
+"首頁直接問「你想找什麼？」：快截止、獎金補助、實習工作、比賽作品、學新技能、出國、創業，點一個就列出還能參加的機會。也有「系所限定」和「教職員」兩類。": "The home page asks what you're looking for: closing soon, funding, internships and jobs, competitions, new skills, going abroad or startups. Tap one to see what's still open. There are also department-only and faculty/staff categories.",
+"公告內文會自動分大標、小標，加上「重點速覽」。": "Notice text is split into headings automatically, with a key-points summary.",
+"第一次用可以看「30 秒學會用」；想用自己的 AI，也能把整理好的內容複製過去問。": "New users get a 30-second guide, and anyone who prefers their own AI can copy the prepared content over and ask there."
 }
