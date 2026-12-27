@@ -9,7 +9,7 @@
 | 作品 | 做什麼 | 連結 |
 |---|---|---|
 | **WordMemo 單字記憶** | 給高中生的英文單字網站：程度測驗、字根／諧音／聯想記憶法、間隔複習、AI 造句和作文批改，老師可以開班出題 | [介紹](https://wordmemo.johnny970120.workers.dev/about)・[試用](https://wordmemo.johnny970120.workers.dev) |
-| **中原機會雷達** | 每天自動整理中原大學 16 個公開來源的競賽、實習、獎學金公告，有搜尋、截止時間表、收藏，也能請 AI 推薦 | [網站](https://cycu-radar-app.johnny970120.workers.dev)・[專案介紹](https://github.com/johnny-0120/johnny-0120/blob/main/projects/cycu-opportunity-radar/README.md) |
+| **中原機會雷達** | 每天自動看八十多個公開網站，把競賽、實習、獎學金公告整理在一起，有搜尋、截止時間表、收藏，也能請 AI 推薦 | [網站](https://cycu-radar-app.johnny970120.workers.dev)・[專案介紹](https://github.com/johnny-0120/johnny-0120/blob/main/projects/cycu-opportunity-radar/README.md) |
 | **LINE 公事小精靈** | 用 n8n 串 LINE 和 AI，把群組裡的工作對話整理成重點、待回覆和下一步；NUVA 校園大使任務 | [介紹](https://johnny-0120.github.io/line-work-elf/)・[repo](https://github.com/johnny-0120/line-work-elf) |
 | **西洋棋復盤工具** | 上傳棋譜，用 Stockfish 分析每一步，標出失誤和最佳走法；有深色／淺色模式 | [repo](https://github.com/johnny-0120/chess_app) |
 | **RQAOA 應用研究** | 全國智慧運算與量子資訊創新應用競賽：測試 RQAOA 在噴漆換色排程等問題上能不能贏過古典方法 | [rqaoa-applications](https://github.com/johnny-0120/rqaoa-applications)・[quantum-fit-check](https://github.com/johnny-0120/quantum-fit-check) |
