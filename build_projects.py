@@ -255,7 +255,9 @@ def page(p):
 <meta name="description" content="{e(p["lede"])}">
 <meta property="og:title" content="{e(p["title"])}｜徐專洧">
 <meta property="og:description" content="{e(p["lede"])}">
-<meta property="og:image" content="https://johnny-0120.github.io/{p.get("og", "img/share-zh.jpg")}">
+<meta property="og:image" content="https://johnny-0120.github.io/{p.get("og", p["cover"])}">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://johnny-0120.github.io/projects/{p["slug"]}.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://johnny-0120.github.io/projects/{p["slug"]}.html">
 <link rel="alternate" hreflang="en" href="https://johnny-0120.github.io/en/projects/{p["slug"]}.html">
