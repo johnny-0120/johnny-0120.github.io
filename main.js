@@ -101,7 +101,9 @@ btns.forEach(b => b.addEventListener('click', () => {
 const lb = document.querySelector('.lightbox');
 const lbImg = lb.querySelector('img');
 const lbN = document.createElement('span'); lbN.className = 'lb-n'; lb.appendChild(lbN);
-let lbSet = [], lbI = 0;
+let lbSet = [], lbI = 0, lbFrom = null;
+const lbBtn = lb.querySelector('.lb-close');
+lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', EN ? 'Enlarged photo' : '放大照片');
 const lbShow = (i, dir = 0) => {
   lbI = (i + lbSet.length) % lbSet.length; const im = lbSet[lbI];
   lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
@@ -109,15 +111,21 @@ const lbShow = (i, dir = 0) => {
   lbImg.style.transition = 'none'; lbImg.style.transform = dir ? `translateX(${dir * 40}px)` : ''; lbImg.style.opacity = dir ? '0' : '';
   requestAnimationFrame(() => { lbImg.style.transition = ''; lbImg.style.transform = ''; lbImg.style.opacity = ''; });
 };
-const openLb = i => { const box = i.closest('.masonry, .more-photos'); lbSet = box ? [...box.querySelectorAll('img')] : [i]; lb.hidden = false; lbShow(lbSet.indexOf(i)); };
+const openLb = i => { const box = i.closest('.masonry, .more-photos'); lbSet = box ? [...box.querySelectorAll('img')] : [i]; lbFrom = document.activeElement; lb.hidden = false; lbShow(lbSet.indexOf(i)); lbBtn.focus({ preventScroll: true }); };
 document.querySelectorAll('.ph').forEach(p => p.addEventListener('click', () => openLb(p.querySelector('img'))));
-document.querySelectorAll('.more-photos img').forEach(i => i.addEventListener('click', () => openLb(i)));
-const close = () => { lb.hidden = true; lbImg.src = ''; lbImg.style.transform = ''; lb.style.background = ''; };
+// 經歷裡的照片也能用鍵盤打開（Tab 移過去，按 Enter 或空白鍵）
+document.querySelectorAll('.more-photos img').forEach(i => {
+  i.tabIndex = 0; i.setAttribute('role', 'button');
+  i.addEventListener('click', () => openLb(i));
+  i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); } });
+});
+const close = () => { lb.hidden = true; lbFrom?.focus({ preventScroll: true }); lbFrom = null; lbImg.src = ''; lbImg.style.transform = ''; lb.style.background = ''; };
 let lbT = null, lbMoved = false;
 lb.addEventListener('click', e => { if (lbMoved) { lbMoved = false; return; } if (e.target !== lbImg || lbSet.length < 2) { if (e.target !== lbImg) close(); return; } lbShow(lbI + (e.offsetX > lbImg.clientWidth / 2 ? 1 : -1), e.offsetX > lbImg.clientWidth / 2 ? 1 : -1); });
 document.addEventListener('keydown', e => {
   if (lb.hidden) return;
   if (e.key === 'Escape') close();
+  if (e.key === 'Tab') { e.preventDefault(); lbBtn.focus(); }
   if (e.key === 'ArrowRight' && lbSet.length > 1) lbShow(lbI + 1, 1);
   if (e.key === 'ArrowLeft' && lbSet.length > 1) lbShow(lbI - 1, -1);
 });
